@@ -362,6 +362,17 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .two2>*{border-top:1px solid var(--shiro);padding-top:22px}.two2 h3{font-size:clamp(20px,1.9vw,25px);line-height:1.5;margin-bottom:10px}
 .maker{display:grid;grid-template-columns:120px 1fr;gap:10px 34px;align-items:center;margin-top:80px;padding-top:40px;border-top:1px solid var(--sen)}
 .maker img{width:120px;height:120px}.maker h3{font-size:clamp(19px,1.8vw,23px);line-height:1.5;margin-bottom:6px}.maker p{color:var(--nami);max-width:44em}
+/* 絵のカード（ホームページ制作。絵は images/web/） */
+.cards{list-style:none;display:grid;gap:44px 24px;margin-top:56px}
+.cards img{display:block;width:100%;height:auto;border-radius:3px}
+.cards li>div{padding-top:16px}.cards p{color:var(--nami)}.cards a{text-underline-offset:4px}
+.cards--p{grid-template-columns:repeat(3,minmax(0,1fr))}.cards--p li>div{font-weight:700;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+.cards--i{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}.cards--i h4{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin-bottom:4px}
+.cards--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}.cards--2 h3{font-size:clamp(22px,2.2vw,30px);line-height:1.5;margin-bottom:4px}.cards--2 p{font-size:16px}
+.cards--arw li{position:relative}.cards--arw li+li::before{content:"";position:absolute;left:-36px;top:calc(50% - 60px);width:14px;height:14px;border:solid var(--shu);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.cards--f{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.cards--f h3{font-size:clamp(18px,1.55vw,21px);line-height:1.5;margin-bottom:4px;display:flex;align-items:baseline;gap:.5em}.cards--f h3 b{color:var(--shu);font-size:1.35em;line-height:1}
+.sub-h--l{font-size:clamp(24px,2.6vw,34px);margin:104px 0 0}
+.duo--vs{align-items:center}.duo--vs .vs{margin-top:40px}
 /* 作ったホームページ */
 .wk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 44px;margin-top:60px}
 .wk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;margin-top:70px}
@@ -404,7 +415,16 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   .pb-h,.pb-b{padding:36px 30px}.pnotes{gap:44px 40px}
   .tri{gap:36px 24px}
 }
+@media(max-width:999px){
+  .cards{gap:36px 16px}.cards--2{gap:32px 44px}.cards--arw li+li::before{left:-30px}
+  .cards--f{grid-template-columns:1fr;gap:20px}.cards--f li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:center}.cards--f li>div{padding-top:0}
+  .duo--vs{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:36px 32px}
+}
 @media(max-width:759px){
+  .cards{margin-top:32px}.cards--p,.cards--i{grid-template-columns:1fr 1fr;gap:28px 14px}.cards--p li>div{font-size:15px;padding-top:10px}.cards--i li>div{padding-top:12px}.cards--i p{font-size:14px;line-height:1.7}
+  .cards--2{grid-template-columns:1fr;gap:54px}.cards--arw li+li::before{left:50%;top:-38px;margin-left:-7px;transform:rotate(135deg)}
+  .cards--f li{grid-template-columns:42% minmax(0,1fr);gap:16px}.cards--f p{font-size:14px;line-height:1.7}.sub-h--l{margin-top:64px}
+  .duo--vs{grid-template-columns:1fr;gap:34px}
   .hero--web .dv--pc{display:none}
   .hero--web .dv--a{left:20px;top:84px;width:min(50vw,25.5svh)}
   .hero--web::after{background:linear-gradient(0deg,rgba(14,13,12,.98) 0,rgba(14,13,12,.94) 27%,rgba(14,13,12,0) 42%)}

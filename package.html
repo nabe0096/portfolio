@@ -42,6 +42,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<!-- 店名の文字だけの書体（9文字ぶんだけ読む） -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&display=swap&text=%E3%81%AA%E3%81%B9%E3%81%AE%E3%81%A0%E3%81%84%E3%81%A9%E3%81%93%E3%82%8D%E3%80%82" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--sumi:#0e0d0c;--sumi2:#171513;--sumi3:#221e1a;--shiro:#f3f0ea;--nami:#d9d3c9;--usu:#b0a89d;--shu:#cf3a26;--sen:rgba(243,240,234,.22);--kami:#f3f0ea;--kuro:#1a1715;--wrap:1240px;--hd:76px}
@@ -78,6 +80,8 @@ p,li{text-wrap:pretty;line-break:strict;word-break:auto-phrase}
 .header.on,.header.open{background:rgba(14,13,12,.95)}
 .header-in{display:flex;align-items:center;gap:30px;height:var(--hd);padding:0 40px}
 .logo{display:flex;align-items:center;gap:12px;font-size:19px;margin-right:auto;text-decoration:none;white-space:nowrap}
+/* 店名の文字は太いゴシック（2026-12-23 社長「このフォントがまじきらい」＝明朝をやめた） */
+.logo,.footer-brand{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;letter-spacing:.02em}
 .logo img{width:46px;height:46px}
 .nav{display:flex;gap:28px;font-size:14px;font-weight:700}
 .nav a{text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:1px solid transparent}
@@ -446,7 +450,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 
 <header class="header" id="header">
   <div class="header-in">
-    <a class="logo m" href="index.html"><img src="images/nabes-kitchen-kasure-icon.webp" alt="" width="46" height="46">なべのだいどころ。</a>
+    <a class="logo" href="index.html"><img src="images/nabes-kitchen-kasure-icon.webp" alt="" width="46" height="46">なべのだいどころ。</a>
     <nav class="nav" id="nav" aria-label="メニュー">
       <a href="#deliver">半年で届くもの</a>
       <a href="#works">実績</a>
@@ -624,7 +628,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 <footer class="footer">
   <div class="wrap footer-in">
     <div>
-      <p class="footer-brand m">なべのだいどころ。</p>
+      <p class="footer-brand">なべのだいどころ。</p>
       <nav class="sns" aria-label="SNSリンク">
       <a href="https://www.youtube.com/c/nabekitchen" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
       <a href="https://www.instagram.com/nabeno_kitchen/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>

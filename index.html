@@ -892,12 +892,17 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   }
   setFilm(document.querySelector('[data-hero]'));setFilm(document.querySelector('[data-film]'));
   // お店の撮影の動画：画面に入ったら音なしの短い版が動く。押すと、大きく・音つきで最初から流す（ファイルはこのサイトの中）
-  var vb=document.getElementById('vb'),vv=vb.querySelector('video'),vc=vb.querySelector('figcaption'),vback=null,pv=[];
+  var vb=document.getElementById('vb'),vv=vb.querySelector('video'),vc=vb.querySelector('figcaption'),vback=null,pv=[],vk='';
+  function vset(b){if(vk===b.dataset.mp4)return;vk=b.dataset.mp4;vv.poster=b.querySelector('img').src;vv.src=vk}
   function pvPlay(){pv.forEach(function(v){v.seen&&!vb.classList.contains('on')?v.play().catch(function(){}):v.pause()})}
-  function vbClose(){vb.classList.remove('on');vb.setAttribute('aria-hidden','true');vv.pause();vv.removeAttribute('src');vv.load();pvPlay();if(vback)vback.focus({preventScroll:true})}
+  function vbClose(){vb.classList.remove('on');vb.setAttribute('aria-hidden','true');vv.pause();vv.removeAttribute('src');vv.load();vk='';pvPlay();if(vback)vback.focus({preventScroll:true})}
   document.querySelectorAll('[data-mp4]').forEach(function(b){
-    b.addEventListener('click',function(){vback=b;vv.poster=b.querySelector('img').src;vv.src=b.dataset.mp4;vc.textContent=b.dataset.name;vb.classList.add('on');vb.setAttribute('aria-hidden','false');pvPlay();vv.play().catch(function(){});vb.querySelector('.lb-x').focus({preventScroll:true})});
-    if(calm||save)return;
+    b.addEventListener('click',function(){vback=b;vset(b);vc.textContent=b.dataset.name;vb.classList.add('on');vb.setAttribute('aria-hidden','false');pvPlay();vv.play().catch(function(){});vb.querySelector('.lb-x').focus({preventScroll:true})});
+    // すぐ動くように先に準備する：マウスが乗ったら読み始める。欄が見えたら、頭の2バイトだけ取りに行って配信元を起こしておく
+    b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!vb.classList.contains('on'))vset(b)});
+    if(save)return;
+    var wo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){wo.disconnect();fetch(b.dataset.mp4,{headers:{Range:'bytes=0-1'}}).catch(function(){})}},{rootMargin:'300px 600px'});wo.observe(b);
+    if(calm)return;
     var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;['muted','loop','playsinline'].forEach(function(a){v.setAttribute(a,'')});v.preload='none';v.src=b.dataset.prev;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
     v.addEventListener('playing',function(){v.classList.add('on')});b.insertBefore(v,b.querySelector('.yt-play'));pv.push(v);
     new IntersectionObserver(function(es){es.forEach(function(e){v.seen=e.isIntersecting});pvPlay()},{threshold:.4}).observe(b);

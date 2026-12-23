@@ -89,10 +89,13 @@ p,li{text-wrap:pretty;line-break:strict;word-break:auto-phrase}
 .hero h1 span{display:block;white-space:nowrap}.hero h1 span+span{margin-top:2.2em}
 /* 写真の次に出す案内（スマホだけ、写真の下に重ねる） */
 .fl{display:block}
-.hero-ft{width:min(100% - 40px,var(--wrap));margin:0 auto;padding:104px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px 60px;align-items:end}
+.hero-ft{width:min(100% - 40px,var(--wrap));margin:0 auto;padding:104px 0 0;display:grid;gap:44px}
 .hero-ft p{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(25px,2.6vw,38px);line-height:1.7;letter-spacing:.03em}
-.hero-ft div{display:flex;gap:14px}
-@media(min-width:760px) and (max-width:1023px){.hero-ft{grid-template-columns:minmax(0,1fr);padding-top:76px}}
+.hero-ft div{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hero-ft .btn{min-height:66px;font-size:18px}
+@media(min-width:760px) and (max-width:1023px){.hero-ft{padding-top:76px;gap:36px}}
+/* パソコンのボタンは細長く。小さいボタンを置かない（上のメニューの「相談する」だけ別） */
+@media(min-width:760px){.btn{min-width:320px;min-height:58px}.header .btn{min-width:0;min-height:42px}}
 
 /* 欄の共通 */
 .sec{padding:130px 0}
@@ -401,7 +404,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   .hero h1{right:16px;top:84px;font-size:min(4.9svh,41px);line-height:1.42}.hero h1 span+span{margin-top:1.9em}
   .top{display:grid;grid-template-columns:minmax(0,1fr)}.top>.hero{grid-area:1/1}
   .hero-ft{grid-area:1/1;align-self:end;position:relative;z-index:2;display:block;width:auto;margin:0 20px 26px;padding:0}
-  .hero-ft p{font-family:inherit;font-size:15px;line-height:1.9;letter-spacing:inherit;margin-bottom:16px}.hero-ft div{gap:10px}.hero-ft .btn{flex:1;padding:8px}
+  .hero-ft p{font-family:inherit;font-size:15px;line-height:1.9;letter-spacing:inherit;margin-bottom:16px}.hero-ft div{display:flex;gap:10px}.hero-ft .btn{flex:1;min-height:54px;font-size:15px;padding:8px}
   .sec{padding:76px 0}.sec--num{padding:56px 0 0}
   .nums{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
   .num:first-child{grid-column:1/-1}.num:first-child b{font-size:min(20.5vw,120px)}

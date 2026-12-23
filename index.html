@@ -282,6 +282,8 @@ p,li{text-wrap:pretty;line-break:strict;word-break:auto-phrase}
 .shoot-top p{color:var(--nami)}
 .about-video{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;padding:0}
 .shoot{aspect-ratio:9/16;width:100%}
+.shoot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.shoot video.on{opacity:1}
 
 /* お悩み → 相談（ここから紙の色） */
 .kami{background:var(--kami);color:var(--kuro)}
@@ -363,6 +365,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .lb img{max-height:82vh;width:auto;max-width:100%}
 .lb figcaption{font-weight:700;font-size:14px;text-align:center}
 .lb figcaption:empty{display:none}
+.vb video{display:block;height:min(84vh,calc((100vw - 32px)*16/9));height:min(84dvh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;width:auto;max-width:100%;background:#000;border-radius:2px}
+@media(max-width:759px){.lb.vb{padding-top:64px}.vb video{height:min(calc(100vh - 120px),calc((100vw - 32px)*16/9));height:min(calc(100dvh - 120px),calc((100vw - 32px)*16/9))}}
 .lb button{position:absolute;width:50px;height:50px;border:0;border-radius:2px;background:rgba(14,13,12,.75);color:#fff;font-size:22px;cursor:pointer}
 .lb-x{top:10px;right:10px}.lb-p{left:8px;top:50%;translate:0 -50%}.lb-n{right:8px;top:50%;translate:0 -50%}
 
@@ -750,11 +754,11 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
       <div class="shoot-top rv"><h3 class="m">実際の撮影の様子</h3><p>撮影した写真・動画は、<span class="nb">お店にプレゼントしています。</span></p></div>
       <!-- mj-gourmet.jp に店舗の動画を足したら、ここにも1本足す（2026-11-10 社長命令） -->
       <div class="row row--fit about-video">
-        <button class="shoot rv" type="button" data-yt="P3rc8hzPkiI" aria-label="茶房KUMU（くむ） 撮影の様子を再生"><img src="https://i.ytimg.com/vi/P3rc8hzPkiI/oar2.jpg" alt="" loading="lazy" data-fb="https://i.ytimg.com/vi/P3rc8hzPkiI/hqdefault.jpg"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
-        <button class="shoot rv" type="button" data-yt="RIAeL2ByOYk" aria-label="自由料理屋 て 撮影の様子を再生"><img src="https://i.ytimg.com/vi/RIAeL2ByOYk/oar2.jpg" alt="" loading="lazy" data-fb="https://i.ytimg.com/vi/RIAeL2ByOYk/hqdefault.jpg"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
-        <button class="shoot rv" type="button" data-yt="8Qsg2FS-OJo" aria-label="Burger House U 撮影の様子を再生"><img src="https://i.ytimg.com/vi/8Qsg2FS-OJo/oar2.jpg" alt="" loading="lazy" data-fb="https://i.ytimg.com/vi/8Qsg2FS-OJo/hqdefault.jpg"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
-        <button class="shoot rv" type="button" data-yt="PC9okkUCOKY" aria-label="丸新ラーメン 撮影の様子を再生"><img src="https://i.ytimg.com/vi/PC9okkUCOKY/oar2.jpg" alt="" loading="lazy" data-fb="https://i.ytimg.com/vi/PC9okkUCOKY/hqdefault.jpg"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
-        <button class="shoot rv" type="button" data-yt="GsfB5S1q6JM" aria-label="Three L Squad 撮影の様子を再生"><img src="https://i.ytimg.com/vi/GsfB5S1q6JM/oar2.jpg" alt="" loading="lazy" data-fb="https://i.ytimg.com/vi/GsfB5S1q6JM/hqdefault.jpg"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+        <button class="shoot rv" type="button" data-mp4="movie/shoot/kumu.mp4" data-prev="movie/shoot/kumu-p.mp4" data-name="茶房KUMU（くむ）" aria-label="茶房KUMU（くむ） 撮影の様子を再生"><img src="images/shoot/kumu.webp" alt="" width="720" height="1280" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+        <button class="shoot rv" type="button" data-mp4="movie/shoot/te.mp4" data-prev="movie/shoot/te-p.mp4" data-name="自由料理屋 て" aria-label="自由料理屋 て 撮影の様子を再生"><img src="images/shoot/te.webp" alt="" width="720" height="1280" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+        <button class="shoot rv" type="button" data-mp4="movie/shoot/burgerhouseu.mp4" data-prev="movie/shoot/burgerhouseu-p.mp4" data-name="BURGER HOUSE U" aria-label="BURGER HOUSE U 撮影の様子を再生"><img src="images/shoot/burgerhouseu.webp" alt="" width="720" height="1280" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+        <button class="shoot rv" type="button" data-mp4="movie/shoot/marushin.mp4" data-prev="movie/shoot/marushin-p.mp4" data-name="丸新ラーメン" aria-label="丸新ラーメン 撮影の様子を再生"><img src="images/shoot/marushin.webp" alt="" width="720" height="1280" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+        <button class="shoot rv" type="button" data-mp4="movie/shoot/threelsquad.mp4" data-prev="movie/shoot/threelsquad-p.mp4" data-name="Three L Squad" aria-label="Three L Squad 撮影の様子を再生"><img src="images/shoot/threelsquad.webp" alt="" width="720" height="1280" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
       </div>
     </div>
   </section>
@@ -863,6 +867,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 
 <div class="lb" id="lb" aria-hidden="true"><button class="lb-x" type="button" aria-label="閉じる">&#10005;</button><button class="lb-p" type="button" aria-label="前へ">&#8249;</button><button class="lb-n" type="button" aria-label="次へ">&#8250;</button><figure><img src="" alt=""><figcaption></figcaption></figure></div>
 
+<div class="lb vb" id="vb" role="dialog" aria-label="撮影の動画" aria-hidden="true"><button class="lb-x" type="button" aria-label="閉じる">&#10005;</button><figure><video controls playsinline preload="auto"></video><figcaption></figcaption></figure></div>
+
 <div class="sticky" id="sticky"><a class="btn" href="#contact">ご依頼・ご相談はこちら</a></div>
 
 <script>
@@ -885,6 +891,19 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     pick();if(mq.addEventListener)mq.addEventListener('change',function(){pick();v.play().catch(function(){})});whileSeen(v);
   }
   setFilm(document.querySelector('[data-hero]'));setFilm(document.querySelector('[data-film]'));
+  // お店の撮影の動画：画面に入ったら音なしの短い版が動く。押すと、大きく・音つきで最初から流す（ファイルはこのサイトの中）
+  var vb=document.getElementById('vb'),vv=vb.querySelector('video'),vc=vb.querySelector('figcaption'),vback=null,pv=[];
+  function pvPlay(){pv.forEach(function(v){v.seen&&!vb.classList.contains('on')?v.play().catch(function(){}):v.pause()})}
+  function vbClose(){vb.classList.remove('on');vb.setAttribute('aria-hidden','true');vv.pause();vv.removeAttribute('src');vv.load();pvPlay();if(vback)vback.focus({preventScroll:true})}
+  document.querySelectorAll('[data-mp4]').forEach(function(b){
+    b.addEventListener('click',function(){vback=b;vv.poster=b.querySelector('img').src;vv.src=b.dataset.mp4;vc.textContent=b.dataset.name;vb.classList.add('on');vb.setAttribute('aria-hidden','false');pvPlay();vv.play().catch(function(){});vb.querySelector('.lb-x').focus({preventScroll:true})});
+    if(calm||save)return;
+    var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;['muted','loop','playsinline'].forEach(function(a){v.setAttribute(a,'')});v.preload='none';v.src=b.dataset.prev;v.tabIndex=-1;v.setAttribute('aria-hidden','true');
+    v.addEventListener('playing',function(){v.classList.add('on')});b.insertBefore(v,b.querySelector('.yt-play'));pv.push(v);
+    new IntersectionObserver(function(es){es.forEach(function(e){v.seen=e.isIntersecting});pvPlay()},{threshold:.4}).observe(b);
+  });
+  vb.addEventListener('click',function(e){if(!e.target.closest('video'))vbClose()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&vb.classList.contains('on'))vbClose()});
   // YouTubeは押してから読み込む
   document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
     if(b.querySelector('iframe'))return;

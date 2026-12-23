@@ -225,36 +225,27 @@ p,li{text-wrap:pretty;line-break:strict}
 .photos .sec-top{border-bottom-color:rgba(255,255,255,.9)}
 .photos .label{color:var(--ink)}
 .photos .h2 em{font-style:normal;color:var(--yellow)}
-.ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:28px}
-.ph{position:relative;display:block;width:100%;padding:0;border:0;background:#0d1226;overflow:hidden;cursor:zoom-in;font-family:inherit;color:#fff;aspect-ratio:3/2}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.ph--wide,.ph--main,.ph--land{grid-column:1/-1}
-.ph--main{aspect-ratio:3/4}
-.ph--tall{aspect-ratio:2/3}
+/* 写真は切り抜かない：枠を写真の比（--r）に合わせる。object-fit・拡大・マスクを付けない */
+.ph-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.ph-row{display:contents}
+.ph{flex:1 1 100%;min-width:0;display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.ph--half{flex:var(--r) 1 calc(var(--r)*60%)}
+.ph img{display:block;width:100%;height:auto}
 .ph:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
 .js .ph.rv{transform:none;transition:opacity .9s}
-.js .ph.rv:not(.in) img{transform:scale(1.07)}
-@media(hover:hover){.ph:hover img{transform:scale(1.03)}}
-.ph-end{position:relative;padding-top:44px}
-.ph-end .wrap{position:relative;z-index:1;text-align:center;display:grid;gap:18px;justify-items:center}
+.ph-end{padding-block:44px 56px}
+.ph-end .wrap{text-align:center;display:grid;gap:18px;justify-items:center}
 .ph-end p{font-weight:900;font-size:clamp(18px,5.2vw,28px);line-height:1.5;word-break:auto-phrase;text-wrap:balance}
 .ph-end .btn{width:100%;max-width:360px;box-shadow:none;border-color:#fff}
-.ph-end .ph{margin-top:-14px;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
-@media(prefers-reduced-motion:reduce){.js .ph.rv,.ph img{transition:none}.js .ph.rv:not(.in) img{transform:none}}
+@media(prefers-reduced-motion:reduce){.js .ph.rv{transition:none}}
 @media(min-width:700px){
   .photos{padding-top:84px}
-  .ph-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:36px}
-  .ph--wide{aspect-ratio:2/1}
-  .ph--wide img{object-position:50% 54%}
-  /* 縦の3:4 と、横の3:2を2枚重ねた高さがぴったり合う */
-  .ph--main{grid-column:1/3;grid-row:2/4;aspect-ratio:auto}
-  .ph--land{grid-column:3/5}
-  .ph-end{padding-top:64px}
+  .ph-grid{display:grid;gap:8px;margin:36px auto 0;max-width:1920px}
+  .ph-row{display:flex;gap:8px;align-items:flex-start}
+  .ph-row .ph{flex:var(--r) 1 0}
+  .ph-end{padding-block:60px 84px}
   .ph-end .btn{width:auto}
-  .ph-end .ph{aspect-ratio:16/9;margin-top:-9vw}
-  .ph-end .ph img{object-position:50% 40%}
 }
-@media(min-width:1480px){.ph-grid{width:1440px;margin-inline:auto}.ph-end .ph{aspect-ratio:auto;height:min(50vw,920px);margin-top:-90px}.ph-end .ph img{object-position:50% 56%}}
 
 /* ---------- 実績 ---------- */
 .feat{display:grid;gap:22px;margin-top:28px}
@@ -395,7 +386,7 @@ textarea.cf-in{resize:vertical;min-height:130px;line-height:1.6}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(25,25,27,.92);display:none;place-items:center;padding:16px}
 .lb.on{display:grid}
 .lb figure{max-width:min(100%,900px);display:grid;gap:10px;justify-items:center}
-.lb img{max-height:76vh;width:auto;max-width:100%;border:3px solid #fff;border-radius:10px;background:#fff}
+.lb img{max-height:76vh;width:auto;max-width:100%;border:3px solid #fff;border-radius:3px;background:#fff}
 .lb figcaption{color:#fff;font-weight:800;font-size:14px;text-align:center}
 .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:var(--bd);background:var(--yellow);font-size:20px;font-weight:900;cursor:pointer;font-family:inherit}
 .lb-x{top:14px;right:14px}.lb-p{left:10px;top:50%;translate:0 -50%}.lb-n{right:10px;top:50%;translate:0 -50%}
@@ -700,21 +691,29 @@ textarea.cf-in{resize:vertical;min-height:130px;line-height:1.6}
       <h2 class="h2 rv">湯気も、灯りも、<br><em class="nb">お店の空気ごと。</em></h2>
     </div>
     <div class="ph-grid">
-      <button class="ph ph--wide rv" type="button" data-lb data-full="images/photos/window.webp" data-cap=""><img src="images/photos/window-s.webp" srcset="images/photos/window-s.webp 1000w, images/photos/window.webp 2000w" sizes="100vw" alt="OPENの文字と、窓に描かれた店名。奥に店内の灯りが見える夜のダイナー" width="1000" height="667" loading="lazy"></button>
-      <button class="ph ph--main rv" type="button" data-lb data-full="images/photos/steam.webp" data-cap=""><img src="images/photos/steam-s.webp" srcset="images/photos/steam-s.webp 800w, images/photos/steam.webp 1350w" sizes="(min-width:700px) 50vw, 100vw" alt="湯気の中で、トングでパスタを高く持ち上げて盛りつける店主" width="800" height="1066" loading="lazy"></button>
-      <button class="ph ph--land rv" type="button" data-lb data-full="images/photos/fire.webp" data-cap=""><img src="images/photos/fire-s.webp" srcset="images/photos/fire-s.webp 900w, images/photos/fire.webp 1800w" sizes="(min-width:700px) 50vw, 100vw" alt="厨房で、向こうを向いてフライパンを振る店主。白黒写真" width="900" height="600" loading="lazy"></button>
-      <button class="ph ph--land rv" type="button" data-lb data-full="images/photos/drinks.webp" data-cap=""><img src="images/photos/drinks-s.webp" srcset="images/photos/drinks-s.webp 900w, images/photos/drinks.webp 1800w" sizes="(min-width:700px) 50vw, 100vw" alt="お盆にならんだ炭酸のグラス。奥で店の灯りがにじむ" width="900" height="600" loading="lazy"></button>
-      <button class="ph ph--tall rv" type="button" data-lb data-full="images/photos/glass.webp" data-cap=""><img src="images/photos/glass-s.webp" srcset="images/photos/glass-s.webp 640w, images/photos/glass.webp 1200w" sizes="(min-width:700px) 25vw, 50vw" alt="氷の入ったグラスを持つスタッフの手元" width="640" height="960" loading="lazy"></button>
-      <button class="ph ph--tall rv" type="button" data-lb data-full="images/photos/whisky.webp" data-cap=""><img src="images/photos/whisky-s.webp" srcset="images/photos/whisky-s.webp 640w, images/photos/whisky.webp 1200w" sizes="(min-width:700px) 25vw, 50vw" alt="カウンターにならぶウイスキーの瓶" width="640" height="960" loading="lazy"></button>
-      <button class="ph ph--tall rv" type="button" data-lb data-full="images/photos/fridge.webp" data-cap=""><img src="images/photos/fridge-s.webp" srcset="images/photos/fridge-s.webp 640w, images/photos/fridge.webp 1200w" sizes="(min-width:700px) 25vw, 50vw" alt="黄色い壁の前で光る、赤いドリンクの冷蔵庫" width="640" height="960" loading="lazy"></button>
-      <button class="ph ph--tall rv" type="button" data-lb data-full="images/photos/truck.webp" data-cap=""><img src="images/photos/truck-s.webp" srcset="images/photos/truck-s.webp 640w, images/photos/truck.webp 1200w" sizes="(min-width:700px) 25vw, 50vw" alt="店先に停まるクラシックなトラック" width="640" height="960" loading="lazy"></button>
+      <div class="ph-row">
+        <button class="ph rv" style="--r:0.66667" type="button" data-lb data-full="images/photos/kitchen.webp" data-cap=""><img src="images/photos/kitchen-s.webp" srcset="images/photos/kitchen-s.webp 800w, images/photos/kitchen.webp 1350w" sizes="(min-width:1920px) 591px, (min-width:700px) 31vw, 100vw" alt="湯気の立つ厨房で、フライパンの料理を仕上げる店主" width="800" height="1200" loading="lazy"></button>
+        <button class="ph rv" style="--r:1.5" type="button" data-lb data-full="images/photos/hall.webp" data-cap=""><img src="images/photos/hall-s.webp" srcset="images/photos/hall-s.webp 900w, images/photos/hall.webp 1800w" sizes="(min-width:1920px) 1329px, (min-width:700px) 69vw, 100vw" alt="壁に描かれた男女の顔の絵と、通りすぎる人の影。白黒写真" width="900" height="600" loading="lazy"></button>
+      </div>
+      <div class="ph-row">
+        <button class="ph rv" style="--r:1.5" type="button" data-lb data-full="images/photos/night.webp" data-cap=""><img src="images/photos/night-s.webp" srcset="images/photos/night-s.webp 900w, images/photos/night.webp 1800w" sizes="(min-width:1920px) 1016px, (min-width:700px) 53vw, 100vw" alt="夜のダイナーの外観。看板とOPENの文字が光り、窓の奥に店内の灯りが見える" width="900" height="600" loading="lazy"></button>
+        <button class="ph ph--half rv" style="--r:0.66667" type="button" data-lb data-full="images/photos/bar.webp" data-cap=""><img src="images/photos/bar-s.webp" srcset="images/photos/bar-s.webp 800w, images/photos/bar.webp 1350w" sizes="(min-width:1920px) 452px, (min-width:700px) 24vw, 50vw" alt="カウンターで飲み物を作るスタッフ" width="800" height="1200" loading="lazy"></button>
+        <button class="ph ph--half rv" style="--r:0.66667" type="button" data-lb data-full="images/photos/bottles.webp" data-cap=""><img src="images/photos/bottles-s.webp" srcset="images/photos/bottles-s.webp 800w, images/photos/bottles.webp 1350w" sizes="(min-width:1920px) 452px, (min-width:700px) 24vw, 50vw" alt="金色のビールサーバーの前にならぶウイスキーの瓶" width="800" height="1200" loading="lazy"></button>
+      </div>
+      <div class="ph-row">
+        <button class="ph rv" style="--r:1.5" type="button" data-lb data-full="images/photos/drinks.webp" data-cap=""><img src="images/photos/drinks-s.webp" srcset="images/photos/drinks-s.webp 900w, images/photos/drinks.webp 1800w" sizes="(min-width:1920px) 1280px, (min-width:700px) 67vw, 100vw" alt="お盆にならんだ炭酸のグラス。奥で店の灯りがにじむ" width="900" height="600" loading="lazy"></button>
+        <button class="ph ph--half rv" style="--r:0.74987" type="button" data-lb data-full="images/photos/truck-front.webp" data-cap=""><img src="images/photos/truck-front-s.webp" srcset="images/photos/truck-front-s.webp 800w, images/photos/truck-front.webp 1350w" sizes="(min-width:1920px) 640px, (min-width:700px) 33vw, 50vw" alt="正面から撮ったクラシックなトラック。白黒写真" width="800" height="1067" loading="lazy"></button>
+      </div>
+      <div class="ph-row">
+        <button class="ph ph--half rv" style="--r:0.66667" type="button" data-lb data-full="images/photos/pasta.webp" data-cap=""><img src="images/photos/pasta-s.webp" srcset="images/photos/pasta-s.webp 800w, images/photos/pasta.webp 1350w" sizes="(min-width:1920px) 591px, (min-width:700px) 31vw, 50vw" alt="湯気の中で、フライパンからパスタを盛りつける店主" width="800" height="1200" loading="lazy"></button>
+        <button class="ph rv" style="--r:1.5" type="button" data-lb data-full="images/photos/pizza.webp" data-cap=""><img src="images/photos/pizza-s.webp" srcset="images/photos/pizza-s.webp 900w, images/photos/pizza.webp 1800w" sizes="(min-width:1920px) 1329px, (min-width:700px) 69vw, 100vw" alt="木の皿にのった、切り分けたピザ" width="900" height="600" loading="lazy"></button>
+      </div>
     </div>
     <div class="ph-end">
       <div class="wrap">
         <p class="rv"><span class="nb">料理も、店内も、働く姿も。</span><br><span class="nb">お店まで撮りにうかがいます。</span></p>
         <a class="btn btn--red rv" href="#contact" data-kind="動画・写真撮影"><i class="fa-solid fa-camera" aria-hidden="true"></i>写真撮影を相談する</a>
       </div>
-      <button class="ph ph--wide rv" type="button" data-lb data-full="images/photos/exterior.webp" data-cap=""><img src="images/photos/exterior-s.webp" srcset="images/photos/exterior-s.webp 1000w, images/photos/exterior.webp 2000w" sizes="100vw" alt="夜のダイナーの外観。看板とOPENの文字が光る" width="1000" height="667" loading="lazy"></button>
     </div>
   </section>
 

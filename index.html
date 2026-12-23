@@ -226,6 +226,30 @@ p,li{text-wrap:pretty;line-break:strict;word-break:auto-phrase}
 .ev-links{display:flex;flex-wrap:wrap;gap:4px 28px}
 .ev-video{width:100%;max-width:520px;aspect-ratio:16/9}
 
+/* 大きな実績（開かなくても見える） */
+.mayor{margin-top:60px;scroll-margin-top:calc(var(--hd) + 18px)}
+.mayor-ph{display:flex;gap:14px}
+.mayor-ph button{padding:0;border:0;background:#000;cursor:zoom-in;flex:.5625 1 0;min-width:0}
+.mayor-ph button:first-child{flex:1.5 1 0}
+.mayor-ph img{width:100%;height:auto}
+.mayor time,.big time{display:block;font-family:"Shippori Mincho B1",serif;color:var(--usu);font-size:17px}
+.mayor-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 70px;margin-top:34px;align-items:start}
+.mayor h3{font-size:clamp(28px,3.5vw,48px);line-height:1.45;margin:4px 0 8px}
+.mayor-k{font-weight:700;font-size:17px}
+.mayor .ev-quote{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:clamp(19px,2vw,26px);line-height:1.6;margin-bottom:10px}
+.mayor-t p:not([class]){color:var(--nami)}.mayor .btn{margin-top:24px}
+.bigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 40px;margin-top:84px;padding-top:64px;border-top:1px solid var(--sen);align-items:start}
+.big{scroll-margin-top:calc(var(--hd) + 18px);min-width:0}
+.big-img,.big .ev-video{aspect-ratio:16/10;max-width:none;background:var(--sumi3);overflow:hidden}
+.big-img img{width:100%;height:100%;object-fit:cover}
+.big-img--in{padding:22px}.big-img--in img{object-fit:contain}
+.big time{margin-top:18px}
+.big h3{font-size:clamp(20px,2vw,27px);line-height:1.5;margin:2px 0 6px}
+.big-k{font-weight:700;color:var(--nami);font-size:16px}
+.big-d summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px;border-bottom:1px solid var(--sen);margin-top:4px}
+.big-d summary::-webkit-details-marker{display:none}.big-d summary::after{content:"＋";color:var(--usu)}.big-d[open] summary::after{content:"－"}
+.big-d .ev-body{padding:18px 0 0}
+
 /* 私について */
 .about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:50px 90px;align-items:start}
 .about-l{text-align:center}
@@ -388,6 +412,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   .feat-item{flex:0 0 min(82%,330px);scroll-snap-align:start}
   .works-hint{margin:26px 0 -8px}
   .ev-h{margin:64px 0 16px}
+  .mayor{margin-top:32px}.mayor-ph{flex-wrap:wrap;gap:8px}.mayor-ph button:first-child{flex:0 0 100%}.mayor-t{grid-template-columns:1fr;margin-top:22px}.mayor .btn{width:100%}
+  .bigs{grid-template-columns:1fr;gap:44px;margin-top:52px;padding-top:44px}
   .ev summary{grid-template-columns:1fr 22px;gap:2px 12px;padding:16px 0;font-size:15px}
   .ev summary time{grid-column:1;font-size:15px}.ev summary>span{grid-column:1}.ev summary::after{grid-column:2;grid-row:1/3}
   .ev-body{padding:0 0 26px}
@@ -417,9 +443,9 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     <a class="logo m" href="#top"><img src="images/nabes-kitchen-kasure-icon.webp" alt="" width="46" height="46">なべのだいどころ。</a>
     <nav class="nav" id="nav" aria-label="メニュー">
       <a href="#services">できること</a>
+      <a href="#works">実績</a>
       <a href="#movies">映像</a>
       <a href="#photos">写真</a>
-      <a href="#works">実績</a>
       <a href="#about">私について</a>
       <a href="web-design.html">ホームページ制作</a>
       <a href="package.html">企業向けパッケージ</a>
@@ -513,6 +539,57 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     </div>
   </section>
 
+  <!-- 実績：大きな仕事は開かなくても見える形で、3本柱のすぐ下に置く -->
+  <section class="sec sec--2" id="works">
+    <div class="wrap">
+      <h2 class="h2 m rv">市や企業と、<br><span class="nb">一緒に作ってきました。</span></h2>
+      <article class="mayor rv" id="collab-ikeda">
+        <div class="mayor-ph" data-lb-set><button type="button" data-lb><img src="images/池田市長炒飯.webp" alt="都城市 池田市長とのコラボ" loading="lazy"></button><button type="button" data-lb><img src="images/池田市長1.webp" alt="池田市長との写真1" loading="lazy"></button><button type="button" data-lb><img src="images/池田市長2.webp" alt="池田市長との写真2" loading="lazy"></button></div>
+        <div class="mayor-t">
+          <div><time>2026.05</time><h3 class="m"><span class="nb">都城市 池田市長との</span><span class="nb">コラボ動画</span></h3><p class="mayor-k"><span class="nb">企画・構成・出演を担当しました。</span></p></div>
+          <div><p class="ev-quote"><span class="nb">「えっ、今から</span><span class="nb">私が作るんですか！？」</span></p><p>池田市長をお招きし、事前告知なしで料理に挑戦していただくサプライズ企画。市長のリアルな反応とSNSで話題の男飯が掛け合わさり、多くの反響をいただきました。撮影・編集はクライアントと連携し、チームで作り上げました。</p><a class="btn btn--line" href="https://www.instagram.com/reel/Ddc_rYogIVl/" target="_blank" rel="noopener">コラボ動画を見る</a></div>
+        </div>
+      </article>
+      <div class="bigs">
+        <article class="big rv">
+          <div class="big-img"><img src="images/俯瞰写真.webp" alt="IH料理教室で、参加者の前で料理をしているところ" loading="lazy" style="object-position:50% 50%"></div>
+          <time>2026.07</time><h3 class="m"><span class="nb">九州電力送配電様・</span><span class="nb">きりしまフォーラム様の</span><span class="nb">IH料理教室</span></h3><p class="big-k">参加者アンケートで、満足度100%。</p>
+          <details class="big-d"><summary>写真とくわしい話</summary><div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/集合写真.webp" alt="IH料理教室の集合写真" loading="lazy"></button><button type="button" data-lb><img src="images/俯瞰写真.webp" alt="IH料理教室で作った料理" loading="lazy"></button><button type="button" data-lb data-cap="引用：きりしまフォーラム8月号"><img src="images/きりしまフォーラム8月号.webp" alt="IHクッキング教室のイベントレポート紙面" loading="lazy"></button></div><p><span class="mk">IHクッキングヒーターの魅力を体験できる料理教室</span>を開催しました。火を使わない安心感や調理のしやすさをお伝えしながら、参加者の皆さまと楽しくクッキング。事後アンケートでは<span class="mk">満足度100%</span>の評価をいただきました。</p></div></details>
+        </article>
+        <article class="big rv">
+          <div class="big-img"><img src="images/nikusho-signboard.webp" alt="肉と焼酎まつりの会場看板" loading="lazy" style="object-position:50% 24%"></div>
+          <time>2026.09</time><h3 class="m"><span class="nb">都城市「肉と焼酎まつり」</span><span class="nb">料理体験ブースの講師</span></h3><p class="big-k">事前予約制の2回とも、満席。</p>
+          <details class="big-d"><summary>写真とくわしい話</summary><div class="ev-body"><div class="ev-photos"><button type="button" data-lb data-cap="会場の看板。体験コーナーに掲載していただきました"><img src="images/nikusho-signboard.webp" alt="肉と焼酎まつりの会場看板" loading="lazy"></button><button type="button" data-lb data-cap="事前予約は満席に"><img src="images/nikusho-full.jpg?v=3" alt="最強男飯づくり 事前予約満席のお知らせ" loading="lazy"></button><button type="button" data-lb data-cap="第1部の調理風景"><img src="images/nikusho-lesson1.webp" alt="料理体験ブースの調理風景" loading="lazy"></button><button type="button" data-lb data-cap="まちなかキッチンでマーボーチャーハンづくり"><img src="images/nikusho-lesson2.webp" alt="まちなかキッチンでの調理風景" loading="lazy"></button><button type="button" data-lb data-cap="YouTube登録者10万人の盾も会場へ"><img src="images/nikusho-shield.jpg?v=3" alt="YouTube銀の盾を持ったなべ" loading="lazy"></button></div><p>都城市主催の「肉と焼酎まつり2026」で、体験コーナー<span class="mk">「SNSでバズりまくった最強男飯づくり」</span>の講師を務めました。企画名・メニューの提案から当日の進行までお引き受けし、都城産の鶏ミンチを使ったマーボーチャーハンを参加者の皆さまと調理。<span class="mk">事前予約制の2回とも満席</span>となりました。</p></div></details>
+        </article>
+        <article class="big rv">
+          <div class="big-img big-img--in"><img src="images/takarajima-book.jpg" alt="宝島社『旨い！ 究極の家カレー』の表紙" loading="lazy" style="object-position:50% 50%"></div>
+          <time>2026.06</time><h3 class="m"><span class="nb">宝島社</span><span class="nb">『旨い！ 究極の家カレー』</span></h3><p class="big-k">オリジナルのカレーレシピ2品が掲載。</p>
+          <details class="big-d"><summary>写真とくわしい話</summary><div class="ev-body"><div class="ev-photos"><button type="button" data-lb data-cap="宝島社『旨い！ 究極の家カレー』（2026年6月発売）"><img src="images/takarajima-book.jpg" alt="宝島社『旨い！ 究極の家カレー』の表紙" loading="lazy"></button><button type="button" data-lb data-cap="煮込み0のスピードミンチカレー"><img src="images/takarajima-mince.jpg" alt="スピードミンチカレー" loading="lazy"></button><button type="button" data-lb data-cap="お店超えカレー"><img src="images/takarajima-omise.jpg" alt="お店超えカレー" loading="lazy"></button></div><p>宝島社のレシピムック『旨い！ 究極の家カレー』（2026年6月発売）に、<span class="mk">オリジナルのカレーレシピ2品</span>を提供しました。Instagramの投稿をご覧になった編集部からのご依頼で、「煮込み0のスピードミンチカレー」と「お店超えカレー」を掲載いただいています。</p></div></details>
+        </article>
+        <article class="big rv" id="tvcm">
+          <button class="ev-video" type="button" data-yt="n9-J5edwZfc" aria-label="ひなたの恋 テレビCMを再生"><img src="https://i.ytimg.com/vi/n9-J5edwZfc/maxresdefault.jpg" data-fb="https://i.ytimg.com/vi/n9-J5edwZfc/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
+          <time>2024.10</time><h3 class="m"><span class="nb">宮崎県「ひなたの恋」</span><span class="nb">テレビCM</span></h3><p class="big-k">チキン南蛮編のフードコーディネートを担当。</p>
+        </article>
+      </div>
+      <h3 class="ev-h m rv">ほかにも</h3>
+      <div class="ev rv">
+        <details name="ev">
+          <summary><time>2025.09〜</time><span><span class="nb">都城市ふるさと納税の</span><span class="nb">返礼品レシピ動画を、</span><span class="nb">毎月制作しています</span></span></summary>
+          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/ふるさと納税1.webp" alt="都城市ふるさと納税返礼品レシピ" loading="lazy"></button></div><p>地元・都城市のふるさと納税返礼品を使ったレシピ動画を<span class="mk">2025年9月から毎月制作し、都城市公式アカウントに投稿</span>しています。</p><p class="ev-links"><a class="chip" href="https://www.rakuten.co.jp/f452025-miyakonojo/contents/2026/recipe/" target="_blank" rel="noopener noreferrer">紹介ページを見る</a><a class="chip" href="#furusato-reels">動画はこちら</a></p></div>
+        </details>
+        <details name="ev">
+          <summary><time>2024.05</time><span><span class="nb">ママパーティーさんの</span><span class="nb">ご依頼で、</span><span class="nb">料理教室を</span><span class="nb">開催しました</span></span></summary>
+          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/名称未設定のデザイン.webp" alt="料理教室の様子" loading="lazy"></button></div><p>都城市で活動するママパーティーさんからご依頼をいただき料理教室を開催。<span class="mk">たくさんの方にご参加いただき、とても楽しい会になりました。</span></p><p class="ev-links"><a class="chip" href="https://www.instagram.com/reel/C7V5NP_xyY8/" target="_blank" rel="noopener noreferrer">当日の様子はこちら</a></p></div>
+        </details>
+        <details name="ev">
+          <summary><time>2024</time><span><span class="nb">大洋図書『実話ナックルズ』</span><span class="nb">「ちょい足しグルメ」の</span><span class="nb">レシピ監修を</span><span class="nb">担当しました</span></span></summary>
+          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/1693880660081-XaaslAnYlG.webp" alt="実話ナックルズ ちょい足しグルメの誌面" loading="lazy"></button></div><p>人気企画<span class="mk">「ちょい足しグルメ」</span>のレシピ監修を担当。決められた商品をもとに複数のアレンジレシピを考案し、商品の新たな楽しみ方を提案しました。限られた食材やテーマの中でも、「作ってみたい」「食べてみたい」と思っていただけるレシピづくりを大切にしています。</p></div>
+        </details>
+      </div>
+      <div class="go rv"><p class="m"><span class="nb">料理教室・イベント講師、</span><span class="nb">レシピ監修、</span><span class="nb">自治体・企業とのコラボ企画も</span><span class="nb">承っています。</span></p><a class="btn" href="#contact">相談する</a></div>
+    </div>
+  </section>
+
   <!-- 映像。3つとも縦に並べて全部見せる（2026-11-27 社長「全て畳まずに乗せて」） -->
   <section class="sec sec--2" id="movies">
     <div class="wrap">
@@ -590,8 +667,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     </div>
   </section>
 
-  <!-- 実績 -->
-  <section class="sec sec--2" id="works">
+  <!-- 自分で作ったもの -->
+  <section class="sec sec--2" id="products">
     <div class="wrap">
       <h2 class="h2 m rv">作って、届けて、<br><span class="nb">使ってもらうまで。</span></h2>
       <p class="hint works-hint" aria-hidden="true">横に動かして見られます →</p>
@@ -628,43 +705,6 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
           </div>
         </article>
       </div>
-
-      <h3 class="ev-h m rv">イベント・コラボの実績</h3>
-      <div class="ev rv">
-        <details name="ev">
-          <summary><time>2026.09</time><span><span class="nb">都城市「肉と焼酎まつり」で</span><span class="nb">料理体験ブースの</span><span class="nb">講師を務めました</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb data-cap="会場の看板。体験コーナーに掲載していただきました"><img src="images/nikusho-signboard.webp" alt="肉と焼酎まつりの会場看板" loading="lazy"></button><button type="button" data-lb data-cap="事前予約は満席に"><img src="images/nikusho-full.jpg?v=3" alt="最強男飯づくり 事前予約満席のお知らせ" loading="lazy"></button><button type="button" data-lb data-cap="第1部の調理風景"><img src="images/nikusho-lesson1.webp" alt="料理体験ブースの調理風景" loading="lazy"></button><button type="button" data-lb data-cap="まちなかキッチンでマーボーチャーハンづくり"><img src="images/nikusho-lesson2.webp" alt="まちなかキッチンでの調理風景" loading="lazy"></button><button type="button" data-lb data-cap="YouTube登録者10万人の盾も会場へ"><img src="images/nikusho-shield.jpg?v=3" alt="YouTube銀の盾を持ったなべ" loading="lazy"></button></div><p>都城市主催の「肉と焼酎まつり2026」で、体験コーナー<span class="mk">「SNSでバズりまくった最強男飯づくり」</span>の講師を務めました。企画名・メニューの提案から当日の進行までお引き受けし、都城産の鶏ミンチを使ったマーボーチャーハンを参加者の皆さまと調理。<span class="mk">事前予約制の2回とも満席</span>となりました。</p></div>
-        </details>
-        <details name="ev">
-          <summary><time>2026.07</time><span><span class="nb">九州電力送配電様・</span><span class="nb">きりしまフォーラム様の企画で、</span><span class="nb">IH料理教室を</span><span class="nb">開催しました</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/集合写真.webp" alt="IH料理教室の集合写真" loading="lazy"></button><button type="button" data-lb><img src="images/俯瞰写真.webp" alt="IH料理教室で作った料理" loading="lazy"></button><button type="button" data-lb data-cap="引用：きりしまフォーラム8月号"><img src="images/きりしまフォーラム8月号.webp" alt="IHクッキング教室のイベントレポート紙面" loading="lazy"></button></div><p><span class="mk">IHクッキングヒーターの魅力を体験できる料理教室</span>を開催しました。火を使わない安心感や調理のしやすさをお伝えしながら、参加者の皆さまと楽しくクッキング。事後アンケートでは<span class="mk">満足度100%</span>の評価をいただきました。</p></div>
-        </details>
-        <details name="ev">
-          <summary><time>2026.06</time><span><span class="nb">宝島社</span><span class="nb">『旨い！ 究極の家カレー』に</span><span class="nb">カレーレシピ2品が</span><span class="nb">掲載されました</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb data-cap="宝島社『旨い！ 究極の家カレー』（2026年6月発売）"><img src="images/takarajima-book.jpg" alt="宝島社『旨い！ 究極の家カレー』の表紙" loading="lazy"></button><button type="button" data-lb data-cap="煮込み0のスピードミンチカレー"><img src="images/takarajima-mince.jpg" alt="スピードミンチカレー" loading="lazy"></button><button type="button" data-lb data-cap="お店超えカレー"><img src="images/takarajima-omise.jpg" alt="お店超えカレー" loading="lazy"></button></div><p>宝島社のレシピムック『旨い！ 究極の家カレー』（2026年6月発売）に、<span class="mk">オリジナルのカレーレシピ2品</span>を提供しました。Instagramの投稿をご覧になった編集部からのご依頼で、「煮込み0のスピードミンチカレー」と「お店超えカレー」を掲載いただいています。</p></div>
-        </details>
-        <details name="ev" id="collab-ikeda">
-          <summary><time>2026.05</time><span><span class="nb">都城市 池田市長との</span><span class="nb">コラボ動画で、</span><span class="nb">企画・構成・出演を</span><span class="nb">担当しました</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/池田市長炒飯.webp" alt="都城市 池田市長とのコラボ" loading="lazy"></button><button type="button" data-lb><img src="images/池田市長1.webp" alt="池田市長との写真1" loading="lazy"></button><button type="button" data-lb><img src="images/池田市長2.webp" alt="池田市長との写真2" loading="lazy"></button></div><p class="ev-quote"><span class="nb">「えっ、今から</span><span class="nb">私が作るんですか！？」</span></p><p>池田市長をお招きし、事前告知なしで料理に挑戦していただくサプライズ企画。市長のリアルな反応とSNSで話題の男飯が掛け合わさり、多くの反響をいただきました。撮影・編集はクライアントと連携し、チームで作り上げました。</p><p class="ev-links"><a class="chip" href="https://www.instagram.com/reel/Ddc_rYogIVl/" target="_blank" rel="noopener">コラボ動画を見る</a></p></div>
-        </details>
-        <details name="ev">
-          <summary><time>2025.09〜</time><span><span class="nb">都城市ふるさと納税の</span><span class="nb">返礼品レシピ動画を、</span><span class="nb">毎月制作しています</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/ふるさと納税1.webp" alt="都城市ふるさと納税返礼品レシピ" loading="lazy"></button></div><p>地元・都城市のふるさと納税返礼品を使ったレシピ動画を<span class="mk">2025年9月から毎月制作し、都城市公式アカウントに投稿</span>しています。</p><p class="ev-links"><a class="chip" href="https://www.rakuten.co.jp/f452025-miyakonojo/contents/2026/recipe/" target="_blank" rel="noopener noreferrer">紹介ページを見る</a><a class="chip" href="#furusato-reels">動画はこちら</a></p></div>
-        </details>
-        <details name="ev" id="tvcm">
-          <summary><time>2024.10</time><span><span class="nb">宮崎県「ひなたの恋」</span><span class="nb">TVCMの</span><span class="nb">フードコーディネートを</span><span class="nb">担当しました</span></span></summary>
-          <div class="ev-body"><button class="ev-video" type="button" data-yt="n9-J5edwZfc" aria-label="ひなたの恋 テレビCMを再生"><img src="https://i.ytimg.com/vi/n9-J5edwZfc/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span></button><p>宮崎県の出逢い・結婚応援事業<span class="mk">「ひなたの恋」のテレビCM（チキン南蛮編）</span>で、フードコーディネートを担当させていただきました。宮崎県公式チャンネルでも公開されています。</p></div>
-        </details>
-        <details name="ev">
-          <summary><time>2024.05</time><span><span class="nb">ママパーティーさんの</span><span class="nb">ご依頼で、</span><span class="nb">料理教室を</span><span class="nb">開催しました</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/名称未設定のデザイン.webp" alt="料理教室の様子" loading="lazy"></button></div><p>都城市で活動するママパーティーさんからご依頼をいただき料理教室を開催。<span class="mk">たくさんの方にご参加いただき、とても楽しい会になりました。</span></p><p class="ev-links"><a class="chip" href="https://www.instagram.com/reel/C7V5NP_xyY8/" target="_blank" rel="noopener noreferrer">当日の様子はこちら</a></p></div>
-        </details>
-        <details name="ev">
-          <summary><time>2024</time><span><span class="nb">大洋図書『実話ナックルズ』</span><span class="nb">「ちょい足しグルメ」の</span><span class="nb">レシピ監修を</span><span class="nb">担当しました</span></span></summary>
-          <div class="ev-body"><div class="ev-photos"><button type="button" data-lb><img src="images/1693880660081-XaaslAnYlG.webp" alt="実話ナックルズ ちょい足しグルメの誌面" loading="lazy"></button></div><p>人気企画<span class="mk">「ちょい足しグルメ」</span>のレシピ監修を担当。決められた商品をもとに複数のアレンジレシピを考案し、商品の新たな楽しみ方を提案しました。限られた食材やテーマの中でも、「作ってみたい」「食べてみたい」と思っていただけるレシピづくりを大切にしています。</p></div>
-        </details>
-      </div>
-      <div class="go rv"><p class="m"><span class="nb">料理教室・イベント講師、</span><span class="nb">レシピ監修、</span><span class="nb">自治体・企業とのコラボ企画も</span><span class="nb">承っています。</span></p><a class="btn" href="#contact">相談する</a></div>
     </div>
   </section>
 

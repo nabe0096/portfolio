@@ -485,7 +485,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 /* できること：撮る・伸ばす・作る */
 #services{background:var(--sumi)}
 .big-h{white-space:nowrap;font-size:clamp(64px,7.6vw,110px);line-height:1.16;letter-spacing:.02em}
-.sc-t .q{line-height:1.7}.sc-t .k{color:var(--shiro);font-weight:700}.sc-t .big-h+p{font-size:18px}
+.sc-t .q{line-height:1.7}.sc-t .k{color:var(--shiro);font-weight:700}.sc-t .big-h+p{font-size:18px}.sc--k .sc-t .k{color:var(--kuro)}
 .sc--k .btn--line,.kami .btn--line{border-color:rgba(26,23,21,.6);color:var(--kuro)}
 @media(hover:hover){.sc--k .btn--line:hover{background:var(--kuro);border-color:var(--kuro);color:#fff}}
 /* 文・ボタンは左、動く絵は右。スマホは 文→動く絵→ボタン */
@@ -589,7 +589,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     </div>
     <div class="sc bn sc--k sc--r" id="nobasu">
       <div class="wrap sc-in">
-        <div class="sc-t rv"><p class="q">「SNSを始めたいけど、<span class="nb">何から始めれば</span><span class="nb">いいか分からない」</span></p><h2 class="big-h m">伸ばす。</h2><p><span class="nb">自分で伸ばしてきたやり方で、</span><span class="nb">何から始めるかを</span><span class="nb">一緒に決めます。</span></p></div>
+        <div class="sc-t rv"><p class="q">「SNSを始めたいけど、<span class="nb">何から始めれば</span><span class="nb">いいか分からない」</span></p><h2 class="big-h m">伸ばす。</h2><p><span class="nb">YouTubeを始めて、</span><span class="nb">登録者は半年で</span><span class="nb">80人でした。</span><span class="nb">そこから本気で</span><span class="nb">研究を開始し、</span><span class="nb">4年で10万人登録。</span><span class="nb">今ではSNS総フォロワー</span><span class="nb"><span data-man>62万人</span>に。</span></p><p class="k"><span class="nb">失敗をたくさん</span><span class="nb">知っているからこそ、</span><span class="nb">どうやったら伸びないのか、</span><span class="nb">どうやったら伸びるのかが</span><span class="nb">具体的に分かるのが、</span><span class="nb">私の強い所です。</span></p></div>
         <div class="stw"><div class="st st-h" data-st="500,1700,3300,4700" role="img" aria-label="YouTubeの登録者80人から始めて、4年で10万人、いまはSNS総フォロワー62万人まで伸びたグラフ">
           <div class="sp"><video muted loop playsinline preload="none" data-src="movie/shoot/burgerhouseu-p.mp4" poster="images/shoot/burgerhouseu.webp"></video><span class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg></span></div>
           <div class="gf"><svg viewBox="0 0 600 560" aria-hidden="true"><path class="g0" d="M0 40H600M0 170H600M0 300H600M0 430H600M0 558H600"/><path class="g2" d="M20 520C130 514 210 486 300 424S500 250 584 74V558H20Z"/><path class="g1" pathLength="100" d="M20 520C130 514 210 486 300 424S500 250 584 74"/></svg><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
@@ -1090,7 +1090,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 (function(){
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
   [].forEach.call(document.querySelectorAll('[data-up]'),function(b){
-    var t=b.firstChild,s=b.closest('.st'),r=0,n=document.querySelector('.num:first-child b'),to=n?Math.floor(parseInt(n.textContent.replace(/[^0-9]/g,''),10)/10000):0;to=to||parseInt(t.nodeValue,10);t.nodeValue=to;s.setAttribute('aria-label',s.getAttribute('aria-label').replace(/[0-9]+万人まで/,to+'万人まで'));if(calm||!to)return;
+    var t=b.firstChild,s=b.closest('.st'),r=0,n=document.querySelector('.num:first-child b'),to=n?Math.floor(parseInt(n.textContent.replace(/[^0-9]/g,''),10)/10000):0;to=to||parseInt(t.nodeValue,10);t.nodeValue=to;[].forEach.call(document.querySelectorAll('[data-man]'),function(e){e.textContent=to+'万人'});s.setAttribute('aria-label',s.getAttribute('aria-label').replace(/[0-9]+万人まで/,to+'万人まで'));if(calm||!to)return;
     s.addEventListener('step',function(e){cancelAnimationFrame(r);if(e.detail!==3){if(!e.detail)t.nodeValue=to;return}
       var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1300);t.nodeValue=Math.round(10+(to-10)*(1-Math.pow(1-k,3)));if(k<1)r=requestAnimationFrame(f)})(t0)});
   });

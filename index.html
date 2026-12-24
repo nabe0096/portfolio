@@ -430,17 +430,17 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .ok{position:absolute;z-index:8;display:inline-flex;align-items:center;gap:1.2cqw;background:var(--shu);color:#fff;border-radius:2px;font-size:max(13px,2.8cqw);line-height:1;padding:1.7cqw 2.6cqw;white-space:nowrap;transition:opacity .35s,transform .5s var(--e)}
 .ok svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:square;stroke-dasharray:24;transition:stroke-dashoffset .45s .2s}
 /* 1 撮影 */
-.vf{position:absolute;left:0;right:0;top:0;height:58cqw;background:#000;overflow:hidden;border-radius:3px}
+.vf{position:absolute;left:0;right:0;top:0;height:56.25cqw;background:#000;overflow:hidden;border-radius:3px}
 .vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vf::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 12cqw rgba(0,0,0,.55)}
 .vf .k{position:absolute;z-index:2;inset:3cqw;--c:#fff;background:linear-gradient(var(--c),var(--c)) 0 0/6cqw 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 6cqw,linear-gradient(var(--c),var(--c)) 100% 0/6cqw 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 6cqw,linear-gradient(var(--c),var(--c)) 0 100%/6cqw 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 6cqw,linear-gradient(var(--c),var(--c)) 100% 100%/6cqw 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 6cqw;background-repeat:no-repeat;opacity:.86}
 .vf .rec{position:absolute;z-index:3;left:6cqw;top:5.4cqw;display:flex;align-items:center;gap:1.2cqw;color:#fff;font-size:max(12px,2.4cqw);line-height:1;letter-spacing:.06em}.vf .rec::before{content:"";width:1.8cqw;height:1.8cqw;min-width:8px;min-height:8px;border-radius:50%;background:#f0432c;animation:rec 1.2s steps(1) infinite}
 @keyframes rec{50%{opacity:.15}}
-.vf .fo{position:absolute;z-index:3;left:39cqw;top:18cqw;width:22cqw;height:22cqw;border:2px solid #ffd84a;transition:left .5s var(--e),top .5s var(--e),width .4s var(--e),height .4s var(--e),border-color .2s}
+.vf .fo{position:absolute;z-index:3;left:56cqw;top:19cqw;width:22cqw;height:22cqw;border:2px solid #ffd84a;transition:left .5s var(--e),top .5s var(--e),width .4s var(--e),height .4s var(--e),border-color .2s}
 .vf .fl-w{position:absolute;inset:0;z-index:5;background:#fff;opacity:0}
 .st-a.s1 .f1,.st-a.s2 .f2,.st-a.s3 .f3{animation:fla .5s ease-out}@keyframes fla{0%{opacity:.95}100%{opacity:0}}
-.st-a.s1 .fo{left:42cqw;top:20cqw;width:19cqw;height:19cqw}.st-a.s2 .fo{left:36cqw;top:7cqw;width:24cqw;height:24cqw}
-.pr{position:absolute;z-index:6;bottom:0;width:31cqw;height:20.6cqw;border-radius:2px;overflow:hidden;box-shadow:0 0 0 .7cqw #f3f0ea,0 1.6cqw 4cqw rgba(0,0,0,.6);transition:transform .8s var(--e),opacity .25s}.pr img{width:100%;height:100%;object-fit:cover}
+.st-a.s1 .fo{left:47cqw;top:13cqw;width:24cqw;height:24cqw}.st-a.s2 .fo{left:46cqw;top:18cqw;width:20cqw;height:20cqw}
+.st-a{height:75.6cqw}.pr{position:absolute;z-index:6;bottom:.7cqw;width:31cqw;height:17.44cqw;border-radius:2px;overflow:hidden;box-shadow:0 0 0 .7cqw #f3f0ea,0 1.6cqw 4cqw rgba(0,0,0,.6);transition:transform .8s var(--e),opacity .25s}.pr img{width:100%;height:100%;object-fit:cover}
 .pr1{left:1.2cqw}.pr2{left:34.5cqw}.pr3{right:1.2cqw}
 .js .st-a:not(.s1):not(.end) .pr1{opacity:0;transform:translate(33cqw,-34cqw) scale(2)}.js .st-a:not(.s2):not(.end) .pr2{opacity:0;transform:translate(0,-34cqw) scale(2)}.js .st-a:not(.s3):not(.end) .pr3{opacity:0;transform:translate(-33cqw,-34cqw) scale(2)}
 /* 2 形にする */
@@ -491,6 +491,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 /* 文・ボタンは左、動く絵は右。スマホは 文→動く絵→ボタン */
 @media(min-width:1000px){.bn .sc-in{grid-template-areas:". s" "t s" "b s" ". s";grid-template-rows:1fr auto auto 1fr;row-gap:0}.bn.sc--r .sc-in{grid-template-areas:"s ." "s t" "s b" "s ."}.bn .sc-t{grid-area:t}.bn .stw{grid-area:s}.sc-b{grid-area:b;margin-top:32px}}
 @media(max-width:999px){.bn .sc-b{width:min(100%,680px);margin-inline:auto}.bn .sc-b .btn{width:100%}}
+/* 撮る：横動画の3場面に合わせた、ピントの枠の位置 */
+.vf .fo{left:42cqw;top:7cqw}.st-a.s1 .fo{left:47cqw;top:18cqw;width:24cqw;height:24cqw}.st-a.s2 .fo{left:49cqw;top:4.5cqw;width:23cqw;height:21cqw}
 /* 伸ばす：短い動画と、伸びていく線 */
 .st-h .sp{left:0;top:4cqw;width:36cqw;height:63cqw;background:#000}.st-h .sp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hs{position:absolute;right:3cqw;bottom:7cqw;width:5.4cqw;height:5.4cqw}.hs svg{position:absolute;inset:0;width:100%;height:100%;fill:#ff5a42;opacity:0;animation:hs 2.6s ease-out infinite}.hs svg:nth-child(2){animation-delay:.6s}.hs svg:nth-child(3){animation-delay:1.3s}.hs svg:nth-child(4){animation-delay:1.9s}
@@ -579,8 +581,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
       <div class="wrap sc-in">
         <div class="sc-t rv"><p class="q">「料理には自信があるのに、<span class="nb">写真だと</span><span class="nb">伝わらない」</span></p><h2 class="big-h m">撮る。</h2><p><span class="nb">料理の動画と写真。</span><span class="nb">お店まで撮りにうかがいます。</span></p><p class="k"><span class="nb">都城市ふるさと納税の動画を、</span><span class="nb">毎月制作しています。</span></p></div>
         <div class="stw"><div class="st st-a" data-st="1550,3750,5950" data-loop="9600" role="img" aria-label="お店の料理を撮影して、写真が1枚ずつできていく様子">
-        <div class="vf"><video muted playsinline preload="none" data-src="movie/top/shoot.mp4" poster="images/top/m/print1.webp"></video><span class="k"></span><span class="rec">REC</span><span class="fo"></span><span class="fl-w f1"></span><span class="fl-w f2"></span><span class="fl-w f3"></span></div>
-        <div class="pr pr1"><img src="images/top/m/print1.webp" alt="" width="600" height="400" loading="lazy"></div><div class="pr pr2"><img src="images/top/m/print2.webp" alt="" width="600" height="400" loading="lazy"></div><div class="pr pr3"><img src="images/top/m/print3.webp" alt="" width="600" height="400" loading="lazy"></div>
+        <div class="vf"><video muted playsinline preload="none" data-src="movie/top/shoot.mp4?v=2" poster="images/top/m/print1.webp?v=2"></video><span class="k"></span><span class="rec">REC</span><span class="fo"></span><span class="fl-w f1"></span><span class="fl-w f2"></span><span class="fl-w f3"></span></div>
+        <div class="pr pr1"><img src="images/top/m/print1.webp?v=2" alt="" width="640" height="360" loading="lazy"></div><div class="pr pr2"><img src="images/top/m/print2.webp?v=2" alt="" width="640" height="360" loading="lazy"></div><div class="pr pr3"><img src="images/top/m/print3.webp?v=2" alt="" width="640" height="360" loading="lazy"></div>
       </div></div>
         <div class="sc-b rv"><button class="btn btn--line" type="button" data-svc="1" aria-haspopup="dialog">撮影のこと、くわしく</button></div>
       </div>

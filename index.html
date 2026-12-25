@@ -498,15 +498,15 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .hs{position:absolute;right:3cqw;bottom:7cqw;width:5.4cqw;height:5.4cqw}.hs svg{position:absolute;inset:0;width:100%;height:100%;fill:#ff5a42;opacity:0;animation:hs 2.6s ease-out infinite}.hs svg:nth-child(2){animation-delay:.6s}.hs svg:nth-child(3){animation-delay:1.3s}.hs svg:nth-child(4){animation-delay:1.9s}
 @keyframes hs{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1;transform:translate(-.6cqw,-4cqw) scale(1)}60%{opacity:.9;transform:translate(1.2cqw,-17cqw)}100%{opacity:0;transform:translate(-.8cqw,-30cqw) scale(.9)}}
 .gf{position:absolute;left:40cqw;top:22cqw;width:60cqw;height:56cqw}.gf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.g0{fill:none;stroke:rgba(26,23,21,.13);stroke-width:1.6}.g1{fill:none;stroke:var(--shu);stroke-width:9;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dashoffset 1.5s cubic-bezier(.45,.05,.3,1)}.g2{fill:var(--shu);opacity:.1;transition:clip-path 1.5s cubic-bezier(.45,.05,.3,1)}
-.gf i{position:absolute;width:3cqw;height:3cqw;margin:-1.5cqw;border-radius:50%;background:var(--kami);box-shadow:0 0 0 .7cqw var(--shu);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}.p1{left:2cqw;top:52cqw}.p2{left:30cqw;top:42.4cqw}.p3{left:58.4cqw;top:7.4cqw;width:4cqw!important;height:4cqw!important;margin:-2cqw!important}
-.gl{position:absolute;font-size:max(12px,2.4cqw);line-height:1.4;color:#4b443d;white-space:nowrap;transition:opacity .4s,transform .6s var(--e)}.gl b{display:block;color:var(--kuro);font-size:max(20px,5cqw);line-height:1.2}
+.g0{fill:none;stroke:rgba(26,23,21,.13);stroke-width:1.6}.g1{fill:none;stroke:var(--shu);stroke-width:9;stroke-linecap:round;stroke-dasharray:100 100;transition:stroke-dashoffset .8s cubic-bezier(.4,.1,.4,1)}.g2{fill:var(--shu);opacity:.1;transition:clip-path .8s cubic-bezier(.4,.1,.4,1)}
+.gf i{position:absolute;width:3cqw;height:3cqw;margin:-1.5cqw;border-radius:50%;background:var(--kami);box-shadow:0 0 0 .7cqw var(--shu);transition:transform .3s cubic-bezier(.2,1.6,.4,1)}.p1{left:2cqw;top:52cqw}.p2{left:30cqw;top:42.4cqw}.p3{left:58.4cqw;top:7.4cqw;width:4cqw!important;height:4cqw!important;margin:-2cqw!important}
+.gl{position:absolute;font-size:max(12px,2.4cqw);line-height:1.4;color:#4b443d;white-space:nowrap;transition:opacity .25s,transform .35s var(--e)}.gl b{display:block;color:var(--kuro);font-size:max(20px,5cqw);line-height:1.2}
 .l1{left:40cqw;bottom:calc(100% - 71cqw)}.l2{left:min(75cqw,calc(100cqw - 80px));top:66.4cqw}.l2 img{position:absolute;left:13.4cqw;bottom:calc(100% + 1.2cqw);width:11cqw;height:13.7cqw;object-fit:cover;border-radius:2px;box-shadow:0 1cqw 2.4cqw rgba(26,23,21,.3)}
 .l3{left:41cqw;top:1cqw;font-size:max(13px,2.9cqw)}.l3 b.m{font-family:"Shippori Mincho B1",serif;font-size:17.6cqw;line-height:1.12;color:var(--shu);letter-spacing:-.01em}.l3 b small{font-size:.42em;margin-left:.08em}
-.js .st-h:not(.s1):not(.end) .g1{stroke-dashoffset:100}.js .st-h.s1:not(.s2) .g1{stroke-dashoffset:97}.js .st-h.s2:not(.s3) .g1{stroke-dashoffset:58.5}
-.js .st-h:not(.s2):not(.end) .g2{clip-path:inset(0 100% 0 0)}.js .st-h.s2:not(.s3) .g2{clip-path:inset(0 50% 0 0)}.g2{clip-path:inset(0 0 0 0)}
-.js .st-h:not(.s1):not(.end) .p1,.js .st-h:not(.s2):not(.end) .p2,.js .st-h:not(.s4):not(.end) .p3{transform:scale(0)}.st-h .p2{transition-delay:1.1s}
-.js .st-h:not(.s1):not(.end) .l1,.js .st-h:not(.s2):not(.end) .l2,.js .st-h:not(.s3):not(.end) .l3{opacity:0;transform:translateY(2.4cqw)}.st-h.s2 .l2{transition-delay:1.1s}.st-h .l3{transition-delay:.3s}
+/* スクロールで通り過ぎる前に見えるように：62万人は最初から出す。線は0.8秒で描く（2026-12-25 社長「表示されるまでが遅くてスクロールされちゃう」） */
+.js .st-h:not(.s2):not(.end) .g1{stroke-dashoffset:100}.js .st-h:not(.s2):not(.end) .g2{clip-path:inset(0 100% 0 0)}.g2{clip-path:inset(0 0 0 0)}
+.js .st-h:not(.s1):not(.end) .p1,.js .st-h:not(.s3):not(.end) .p2,.js .st-h:not(.s4):not(.end) .p3{transform:scale(0)}
+.js .st-h:not(.s1):not(.end) .l1,.js .st-h:not(.s3):not(.end) .l2{opacity:0;transform:translateY(2.4cqw)}
 /* 作る：丸新ラーメンが組み上がり、スマホ版が出てくる */
 .st-g .pc>span{background-image:url(images/top/web-marushin-pc.webp)}.st-g .bd{left:0;width:92cqw}.st-g .sp{right:0;bottom:0;width:25cqw;height:53cqw;border-width:.9cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.6);transition:opacity .4s,transform .8s var(--e)}.st-g .sp img{width:100%;height:100%;object-fit:cover;object-position:top}
 .js .st-g:not(.s6):not(.end) .sp{opacity:0;transform:translateY(8cqw)}
@@ -590,7 +590,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     <div class="sc bn sc--k sc--r" id="nobasu">
       <div class="wrap sc-in">
         <div class="sc-t rv"><p class="q">「SNSを始めたいけど、<span class="nb">何から始めれば</span><span class="nb">いいか分からない」</span></p><h2 class="big-h m">伸ばす。</h2><p><span class="nb">YouTubeを始めて、</span><span class="nb">登録者は半年で</span><span class="nb">80人でした。</span><span class="nb">そこから本気で</span><span class="nb">研究を開始し、</span><span class="nb">4年で10万人登録。</span><span class="nb">今ではSNS総フォロワー</span><span class="nb"><span data-man>62万人</span>に。</span></p><p class="k"><span class="nb">失敗をたくさん</span><span class="nb">知っているからこそ、</span><span class="nb">どうやったら伸びないのか、</span><span class="nb">どうやったら伸びるのかが</span><span class="nb">具体的に分かるのが、</span><span class="nb">私の強い所です。</span></p></div>
-        <div class="stw"><div class="st st-h" data-st="500,1700,3300,4700" role="img" aria-label="YouTubeの登録者80人から始めて、4年で10万人、いまはSNS総フォロワー62万人まで伸びたグラフ">
+        <div class="stw"><div class="st st-h" data-st="0,40,320,680" data-th=".1" data-once role="img" aria-label="YouTubeの登録者80人から始めて、4年で10万人、いまはSNS総フォロワー62万人まで伸びたグラフ">
           <div class="sp"><video muted loop playsinline preload="none" data-src="movie/shoot/burgerhouseu-p.mp4" poster="images/shoot/burgerhouseu.webp"></video><span class="hs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.9 12.4a5.1 5.1 0 0 1 7.2-7.2l.9.9.9-.9a5.1 5.1 0 0 1 7.2 7.2z"/></svg></span></div>
           <div class="gf"><svg viewBox="0 0 600 560" aria-hidden="true"><path class="g0" d="M0 40H600M0 170H600M0 300H600M0 430H600M0 558H600"/><path class="g2" d="M20 520C130 514 210 486 300 424S500 250 584 74V558H20Z"/><path class="g1" pathLength="100" d="M20 520C130 514 210 486 300 424S500 250 584 74"/></svg><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
           <span class="gl l1">YouTube 半年で<b>80人</b></span>
@@ -1069,7 +1069,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     all('.zero').forEach(function(z){[].forEach.call(z.querySelectorAll('b i'),function(i){var n=+i.textContent,h='';for(var k=6;k;k--)h+='<em>'+(n+k)%10+'</em>';i.insertAdjacentHTML('afterbegin',h)});z.classList.add('roll')});
     var one=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');one.unobserve(e.target)}})},{threshold:.35});all('.zero,.fl-l,.sq,.vs').forEach(function(e){one.observe(e)});
     all('.st').forEach(function(s){
-      var T=s.dataset.st.split(',').map(Number),L=+s.dataset.loop||0,tm=[],go=false,ty=s.querySelector('[data-type]'),v=s.querySelector('video');
+      var th=+s.dataset.th||.25,once='once' in s.dataset,T=s.dataset.st.split(',').map(Number),L=+s.dataset.loop||0,tm=[],go=false,ty=s.querySelector('[data-type]'),v=s.querySelector('video');
       function clr(){tm.forEach(clearTimeout);tm=[]}
       function say(n){s.dispatchEvent(new CustomEvent('step',{detail:n}))}
       function rst(){clr();say(0);s.classList.add('cut');T.forEach(function(_,i){s.classList.remove('s'+(i+1))});if(ty)ty.textContent='';void s.offsetWidth;s.classList.remove('cut')}
@@ -1078,7 +1078,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
         if(ty)ty.dataset.type.split('').forEach(function(_,i){tm.push(setTimeout(function(){ty.textContent=ty.dataset.type.slice(0,i+1)},+ty.dataset.at+i*130))});
         if(L)tm.push(setTimeout(run,L))}
       new IntersectionObserver(function(es){es.forEach(function(e){s.classList.toggle('on',e.isIntersecting);
-        if(e.intersectionRatio>=.45&&!go){go=true;run()}else if(!e.isIntersecting&&go){go=false;rst();if(v)v.pause()}})},{threshold:[0,.45]}).observe(s);
+        if(e.intersectionRatio>=th-.01&&!go){go=true;run()}else if(once&&go){if(v)e.isIntersecting?v.play().catch(function(){}):v.pause()}else if(!e.isIntersecting&&go){go=false;rst();if(v)v.pause()}})},{threshold:[0,th]}).observe(s);
       new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();[].forEach.call(s.querySelectorAll('img'),function(i){i.loading='eager'});if(v){if(!v.src)v.src=v.dataset.src;v.preload='auto'}}},{rootMargin:'600px'}).observe(s);
     });
     /* 最初の画面：軽い絵を先に出し、読み終わってから長い画面に替えて動かす */
@@ -1086,13 +1086,11 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   }
 })();
 </script><script>
-/* トップだけの動き：フォロワーの数字が上がる・作ったものの画面が動く */
+/* トップだけの動き：グラフの総フォロワーを上の数字に合わせる・作ったものの画面が動く */
 (function(){
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
   [].forEach.call(document.querySelectorAll('[data-up]'),function(b){
-    var t=b.firstChild,s=b.closest('.st'),r=0,n=document.querySelector('.num:first-child b'),to=n?Math.floor(parseInt(n.textContent.replace(/[^0-9]/g,''),10)/10000):0;to=to||parseInt(t.nodeValue,10);t.nodeValue=to;[].forEach.call(document.querySelectorAll('[data-man]'),function(e){e.textContent=to+'万人'});s.setAttribute('aria-label',s.getAttribute('aria-label').replace(/[0-9]+万人まで/,to+'万人まで'));if(calm||!to)return;
-    s.addEventListener('step',function(e){cancelAnimationFrame(r);if(e.detail!==3){if(!e.detail)t.nodeValue=to;return}
-      var t0=performance.now();(function f(n){var k=Math.min(1,(n-t0)/1300);t.nodeValue=Math.round(10+(to-10)*(1-Math.pow(1-k,3)));if(k<1)r=requestAnimationFrame(f)})(t0)});
+    var t=b.firstChild,s=b.closest('.st'),n=document.querySelector('.num:first-child b'),to=n?Math.floor(parseInt(n.textContent.replace(/[^0-9]/g,''),10)/10000):0;to=to||parseInt(t.nodeValue,10);t.nodeValue=to;[].forEach.call(document.querySelectorAll('[data-man]'),function(e){e.textContent=to+'万人'});s.setAttribute('aria-label',s.getAttribute('aria-label').replace(/[0-9]+万人まで/,to+'万人まで'));
   });
   if(calm||save||!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.seen;v.play().catch(function(){})}else v.pause()})},{threshold:.2});

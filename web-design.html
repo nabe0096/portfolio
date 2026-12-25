@@ -829,7 +829,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     all('.zero').forEach(function(z){[].forEach.call(z.querySelectorAll('b i'),function(i){var n=+i.textContent,h='';for(var k=6;k;k--)h+='<em>'+(n+k)%10+'</em>';i.insertAdjacentHTML('afterbegin',h)});z.classList.add('roll')});
     var one=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');one.unobserve(e.target)}})},{threshold:.35});all('.zero,.fl-l,.sq,.vs').forEach(function(e){one.observe(e)});
     all('.st').forEach(function(s){
-      var T=s.dataset.st.split(',').map(Number),L=+s.dataset.loop||0,tm=[],go=false,ty=s.querySelector('[data-type]'),v=s.querySelector('video');
+      var th=+s.dataset.th||.25,once='once' in s.dataset,T=s.dataset.st.split(',').map(Number),L=+s.dataset.loop||0,tm=[],go=false,ty=s.querySelector('[data-type]'),v=s.querySelector('video');
       function clr(){tm.forEach(clearTimeout);tm=[]}
       function say(n){s.dispatchEvent(new CustomEvent('step',{detail:n}))}
       function rst(){clr();say(0);s.classList.add('cut');T.forEach(function(_,i){s.classList.remove('s'+(i+1))});if(ty)ty.textContent='';void s.offsetWidth;s.classList.remove('cut')}
@@ -838,7 +838,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
         if(ty)ty.dataset.type.split('').forEach(function(_,i){tm.push(setTimeout(function(){ty.textContent=ty.dataset.type.slice(0,i+1)},+ty.dataset.at+i*130))});
         if(L)tm.push(setTimeout(run,L))}
       new IntersectionObserver(function(es){es.forEach(function(e){s.classList.toggle('on',e.isIntersecting);
-        if(e.intersectionRatio>=.45&&!go){go=true;run()}else if(!e.isIntersecting&&go){go=false;rst();if(v)v.pause()}})},{threshold:[0,.45]}).observe(s);
+        if(e.intersectionRatio>=th-.01&&!go){go=true;run()}else if(once&&go){if(v)e.isIntersecting?v.play().catch(function(){}):v.pause()}else if(!e.isIntersecting&&go){go=false;rst();if(v)v.pause()}})},{threshold:[0,th]}).observe(s);
       new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();[].forEach.call(s.querySelectorAll('img'),function(i){i.loading='eager'});if(v){if(!v.src)v.src=v.dataset.src;v.preload='auto'}}},{rootMargin:'600px'}).observe(s);
     });
     /* 最初の画面：軽い絵を先に出し、読み終わってから長い画面に替えて動かす */

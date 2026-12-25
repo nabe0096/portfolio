@@ -445,21 +445,18 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .js .st-a:not(.s1):not(.end) .pr1{opacity:0;transform:translate(33cqw,-34cqw) scale(2)}.js .st-a:not(.s2):not(.end) .pr2{opacity:0;transform:translate(0,-34cqw) scale(2)}.js .st-a:not(.s3):not(.end) .pr3{opacity:0;transform:translate(-33cqw,-34cqw) scale(2)}
 /* 2 形にする */
 .bd{position:absolute;left:4cqw;top:8cqw;width:92cqw;height:61.5cqw}
-.bd .br{inset:0;transition:opacity .5s;background:#232326}
+.bd .br{inset:0;transition:opacity .3s;background:#232326}
 .pcs{position:absolute;inset:4cqw 0 0}
-.pc{position:absolute;overflow:hidden;background:#d9d3c9;transition:transform 1.05s var(--e),opacity .5s,box-shadow .6s;box-shadow:0 0 0 0 transparent}
-.pc>span{position:absolute;inset:0;background-image:url(images/top/web-burger-pc.webp);background-repeat:no-repeat;transition:opacity .55s}
-.pc::before{content:"";position:absolute;left:12%;right:30%;top:calc(50% - .5cqw);height:1cqw;background:#b3aba0;box-shadow:0 2.2cqw 0 #c6beb3}
-.pc.ph0::before{left:0;right:0;top:0;height:100%;box-shadow:none;background:linear-gradient(to top right,transparent calc(50% - 1px),#b3aba0 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#b3aba0 50%,transparent calc(50% + 1px))}
+.pc{position:absolute;overflow:hidden;background:#d9d3c9;transition:transform .7s var(--e),box-shadow .5s;box-shadow:0 0 0 0 transparent}
+.pc>span{position:absolute;inset:0;background-image:url(images/top/web-burger-pc.webp);background-repeat:no-repeat}
 .lb0{position:absolute;z-index:7;background:var(--kuro);color:#fff;font-size:max(12px,2.4cqw);line-height:1;padding:1.1cqw 1.6cqw;border-radius:2px;white-space:nowrap;transition:opacity .3s,transform .4s var(--e)}
-.js .st-b:not(.s4):not(.end) .pc{transform:translate(var(--x),var(--y)) scale(.94);box-shadow:0 1.4cqw 3.6cqw rgba(26,23,21,.28)}
-.js .st-b:not(.s1):not(.end) .pc{opacity:0;transform:translate(var(--x),calc(var(--y) + 3cqw)) scale(.94)}
-.js .st-b:not(.s3):not(.end) .pc>span{opacity:0}
-.js .st-b:not(.s4):not(.end) .br{opacity:0}
-.st-b .lb0{opacity:0}.js .st-b:not(.s2) .lb0{transform:translateY(1.4cqw)}.js .st-b.s2:not(.s4) .lb0{opacity:1}
-.js .st-b:not(.s5):not(.end) .ok{opacity:0;transform:translateY(2cqw)}.js .st:not(.s5):not(.end) .ok svg{stroke-dashoffset:24}
+/* 部品（本物の画面を分けた物）は最初から見えていて、s1 で組み上がる → s2 できあがり（2026-12-25 社長「速くして」。前は灰色の枠から始めて約6秒） */
+.js .st-b:not(.s1):not(.end) .pc{transform:translate(var(--x),var(--y)) scale(.94);box-shadow:0 1.4cqw 3.6cqw rgba(26,23,21,.28)}
+.js .st-b:not(.s1):not(.end) .br{opacity:0}
+.st-b .lb0{opacity:0}.js .st-b:not(.s1):not(.end) .lb0{opacity:1}
+.js .st-b:not(.s2):not(.end) .ok{opacity:0;transform:translateY(2cqw)}.js .st:not(.s5):not(.st-b):not(.end) .ok svg,.js .st-b:not(.s2):not(.end) .ok svg{stroke-dashoffset:24}
 .st-b .ok{right:1cqw;bottom:6cqw}
-.st-b .cur{left:88cqw;top:70cqw}.st-b.s2 .cur{left:66cqw;top:52cqw}.st-b.s3 .cur{left:24cqw;top:30cqw}.st-b.s4 .cur{left:60cqw;top:40cqw}.st-b.s5 .cur,.st-b.end .cur{left:78cqw;top:72.5cqw}
+.st-b .cur{left:78cqw;top:72.5cqw;transition-duration:.6s}.js .st-b:not(.s1):not(.end) .cur{left:60cqw;top:40cqw}
 
 .sp{position:absolute;background:#17110d;border:1.1cqw solid #050505;outline:1px solid rgba(243,240,234,.42);border-radius:4px;overflow:hidden;color:#f3ebe0}
 
@@ -508,9 +505,9 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .js .st-h:not(.s1):not(.end) .p1,.js .st-h:not(.s3):not(.end) .p2,.js .st-h:not(.s4):not(.end) .p3{transform:scale(0)}
 .js .st-h:not(.s1):not(.end) .l1,.js .st-h:not(.s3):not(.end) .l2{opacity:0;transform:translateY(2.4cqw)}
 /* 作る：丸新ラーメンが組み上がり、スマホ版が出てくる */
-.st-g .pc>span{background-image:url(images/top/web-marushin-pc.webp)}.st-g .bd{left:0;width:92cqw}.st-g .sp{right:0;bottom:0;width:25cqw;height:53cqw;border-width:.9cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.6);transition:opacity .4s,transform .8s var(--e)}.st-g .sp img{width:100%;height:100%;object-fit:cover;object-position:top}
-.js .st-g:not(.s6):not(.end) .sp{opacity:0;transform:translateY(8cqw)}
-.st-g .ok{right:auto;left:0;bottom:2.6cqw}.st-g.s4 .cur{left:52cqw;top:44cqw}.st-g.s5 .cur,.st-g.end .cur{left:27cqw;top:73.4cqw}
+.st-g .pc>span{background-image:url(images/top/web-marushin-pc.webp)}.st-g .bd{left:0;width:92cqw}.st-g .sp{right:0;bottom:0;width:25cqw;height:53cqw;border-width:.9cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.6);transition:opacity .3s,transform .5s var(--e)}.st-g .sp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.js .st-g:not(.s3):not(.end) .sp{opacity:0;transform:translateY(8cqw)}
+.st-g .ok{right:auto;left:0;bottom:2.6cqw}.st-g .cur{left:27cqw;top:73.4cqw}.js .st-g:not(.s1):not(.end) .cur{left:52cqw;top:44cqw}
 /* ほかにも */
 .sec--hoka{padding:0 0 110px}.sec--hoka .hoka{margin-top:0}
 /* 半年まるごとパッケージ */
@@ -603,9 +600,9 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     <div class="sc bn " id="tsukuru">
       <div class="wrap sc-in">
         <div class="sc-t rv"><p class="q">「ホームページがない。<span class="nb">作りたいけど、</span><span class="nb">初期費用が心配」</span></p><h2 class="big-h m">作る。</h2><p><span class="nb">撮影も、文章も、</span><span class="nb">公開したあとの更新も。</span></p><p class="k"><span class="nb">初期制作費0円、</span><span class="nb">月9,800円（税別）から。</span></p></div>
-        <div class="stw"><div class="st st-b st-g" data-st="300,1100,2300,3700,5000,5600" role="img" aria-label="お店の名前・言葉・写真の部品が集まって、パソコンとスマホのホームページに組み上がる様子">
+        <div class="stw"><div class="st st-b st-g" data-st="450,950,1000" data-th=".2" data-once role="img" aria-label="お店の名前・言葉・写真の部品が集まって、パソコンとスマホのホームページに組み上がる様子">
           <div class="bd"><div class="br"><i></i></div><div class="pcs"><div class="pc" style="left:0.000%;top:0.00%;width:40.000%;height:8.80%;--x:-1.6cqw;--y:-5.4cqw"><span style="background-size:250.00% auto;background-position:0.00% 0.00%"></span></div><div class="pc" style="left:40.000%;top:0.00%;width:60.000%;height:8.80%;--x:1.6cqw;--y:-5.4cqw"><span style="background-size:166.67% auto;background-position:100.00% 0.00%"></span></div><div class="pc" style="left:0.000%;top:8.80%;width:31.250%;height:91.20%;--x:-3cqw;--y:3.6cqw"><span style="background-size:320.00% auto;background-position:0.00% 100.00%"></span></div><div class="pc ph0" style="left:31.250%;top:8.80%;width:68.750%;height:91.20%;--x:3cqw;--y:5.6cqw"><span style="background-size:145.45% auto;background-position:100.00% 100.00%"></span></div></div></div>
-          <span class="lb0" style="left:5cqw;top:2.4cqw">お店の名前</span><span class="lb0" style="left:2cqw;top:64cqw">お店の言葉</span><span class="lb0" style="left:62cqw;top:42cqw">写真</span>
+          <span class="lb0" style="left:0;bottom:calc(100% - 6cqw)">お店の名前</span><span class="lb0" style="left:0;top:69.5cqw">お店の言葉</span><span class="lb0" style="right:4cqw;top:63cqw">写真</span>
           <div class="sp"><img src="images/top/web-marushin-sp.webp" alt="" width="560" height="1212" loading="lazy"></div>
           <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>できあがり</span><div class="cur"><svg viewBox="0 0 22 27" aria-hidden="true"><path d="M2 2v19l5-4.6 3.4 8 3.6-1.5-3.4-7.9H18z" fill="#fff" stroke="#1a1715" stroke-width="1.6"/></svg><b>なべ</b></div>
         </div></div>

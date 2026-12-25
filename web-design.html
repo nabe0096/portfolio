@@ -501,21 +501,18 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .js .st-a:not(.s1):not(.end) .pr1{opacity:0;transform:translate(33cqw,-34cqw) scale(2)}.js .st-a:not(.s2):not(.end) .pr2{opacity:0;transform:translate(0,-34cqw) scale(2)}.js .st-a:not(.s3):not(.end) .pr3{opacity:0;transform:translate(-33cqw,-34cqw) scale(2)}
 /* 2 形にする */
 .bd{position:absolute;left:4cqw;top:8cqw;width:92cqw;height:61.5cqw}
-.bd .br{inset:0;transition:opacity .5s;background:#232326}
+.bd .br{inset:0;transition:opacity .3s;background:#232326}
 .pcs{position:absolute;inset:4cqw 0 0}
-.pc{position:absolute;overflow:hidden;background:#d9d3c9;transition:transform 1.05s var(--e),opacity .5s,box-shadow .6s;box-shadow:0 0 0 0 transparent}
-.pc>span{position:absolute;inset:0;background-image:url(images/top/web-burger-pc.webp);background-repeat:no-repeat;transition:opacity .55s}
-.pc::before{content:"";position:absolute;left:12%;right:30%;top:calc(50% - .5cqw);height:1cqw;background:#b3aba0;box-shadow:0 2.2cqw 0 #c6beb3}
-.pc.ph0::before{left:0;right:0;top:0;height:100%;box-shadow:none;background:linear-gradient(to top right,transparent calc(50% - 1px),#b3aba0 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#b3aba0 50%,transparent calc(50% + 1px))}
+.pc{position:absolute;overflow:hidden;background:#d9d3c9;transition:transform .7s var(--e),box-shadow .5s;box-shadow:0 0 0 0 transparent}
+.pc>span{position:absolute;inset:0;background-image:url(images/top/web-burger-pc.webp);background-repeat:no-repeat}
 .lb0{position:absolute;z-index:7;background:var(--kuro);color:#fff;font-size:max(12px,2.4cqw);line-height:1;padding:1.1cqw 1.6cqw;border-radius:2px;white-space:nowrap;transition:opacity .3s,transform .4s var(--e)}
-.js .st-b:not(.s4):not(.end) .pc{transform:translate(var(--x),var(--y)) scale(.94);box-shadow:0 1.4cqw 3.6cqw rgba(26,23,21,.28)}
-.js .st-b:not(.s1):not(.end) .pc{opacity:0;transform:translate(var(--x),calc(var(--y) + 3cqw)) scale(.94)}
-.js .st-b:not(.s3):not(.end) .pc>span{opacity:0}
-.js .st-b:not(.s4):not(.end) .br{opacity:0}
-.st-b .lb0{opacity:0}.js .st-b:not(.s2) .lb0{transform:translateY(1.4cqw)}.js .st-b.s2:not(.s4) .lb0{opacity:1}
-.js .st-b:not(.s5):not(.end) .ok{opacity:0;transform:translateY(2cqw)}.js .st:not(.s5):not(.end) .ok svg{stroke-dashoffset:24}
+/* 部品（本物の画面を分けた物）は最初から見えていて、s1 で組み上がる → s2 できあがり（2026-12-25 社長「速くして」。前は灰色の枠から始めて約6秒） */
+.js .st-b:not(.s1):not(.end) .pc{transform:translate(var(--x),var(--y)) scale(.94);box-shadow:0 1.4cqw 3.6cqw rgba(26,23,21,.28)}
+.js .st-b:not(.s1):not(.end) .br{opacity:0}
+.st-b .lb0{opacity:0}.js .st-b:not(.s1):not(.end) .lb0{opacity:1}
+.js .st-b:not(.s2):not(.end) .ok{opacity:0;transform:translateY(2cqw)}.js .st:not(.s5):not(.st-b):not(.end) .ok svg,.js .st-b:not(.s2):not(.end) .ok svg{stroke-dashoffset:24}
 .st-b .ok{right:1cqw;bottom:6cqw}
-.st-b .cur{left:88cqw;top:70cqw}.st-b.s2 .cur{left:66cqw;top:52cqw}.st-b.s3 .cur{left:24cqw;top:30cqw}.st-b.s4 .cur{left:60cqw;top:40cqw}.st-b.s5 .cur,.st-b.end .cur{left:78cqw;top:72.5cqw}
+.st-b .cur{left:78cqw;top:72.5cqw;transition-duration:.6s}.js .st-b:not(.s1):not(.end) .cur{left:60cqw;top:40cqw}
 /* 3 画面の大きさ */
 .st-c .rl{position:absolute;left:0;right:0;top:36cqw;border-top:1px dashed rgba(243,240,234,.34)}
 .dvf{position:absolute;left:50%;top:36cqw;width:94cqw;height:59cqw;transform:translate(-50%,-50%);background:#000;border:1cqw solid #000;outline:1px solid rgba(243,240,234,.42);border-radius:4px;transition:width 1.1s var(--e),height 1.1s var(--e)}
@@ -661,9 +658,9 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   <section class="sc sc--k sc--r" id="s-make">
     <div class="wrap sc-in">
       <div class="sc-t rv"><p class="q">「何から始めればいいか分からない」</p><h2 class="h2 m"><span class="nb">お話を聞いて、</span><br><span class="nb">形にします。</span></h2><p><span class="nb">文章も、デザインも、</span><span class="nb">まとめてお任せください。</span></p></div>
-      <div class="stw"><div class="st st-b" data-st="300,1100,2300,3700,5000" role="img" aria-label="お店の名前・営業時間・写真などの部品が集まって、1つのホームページに組み上がる様子">
+      <div class="stw"><div class="st st-b" data-st="450,950" data-th=".2" data-once role="img" aria-label="お店の名前・営業時間・写真などの部品が集まって、1つのホームページに組み上がる様子">
         <div class="bd"><div class="br"><i></i></div><div class="pcs"><div class="pc" style="left:0.000%;top:0.00%;width:100.000%;height:8.60%;--x:0cqw;--y:-5.5cqw"><span style="background-size:100.00% auto;background-position:0.00% 0.00%"></span></div><div class="pc" style="left:0.000%;top:8.60%;width:100.000%;height:27.60%;--x:0cqw;--y:-3cqw"><span style="background-size:100.00% auto;background-position:0.00% 11.88%"></span></div><div class="pc" style="left:0.000%;top:36.20%;width:27.875%;height:63.80%;--x:-2.4cqw;--y:3.4cqw"><span style="background-size:358.74% auto;background-position:0.00% 100.00%"></span></div><div class="pc ph0" style="left:27.875%;top:36.20%;width:21.000%;height:63.80%;--x:-0.6cqw;--y:6.4cqw"><span style="background-size:476.19% auto;background-position:35.28% 100.00%"></span></div><div class="pc ph0" style="left:48.875%;top:36.20%;width:27.125%;height:63.80%;--x:1.2cqw;--y:3.4cqw"><span style="background-size:368.66% auto;background-position:67.07% 100.00%"></span></div><div class="pc ph0" style="left:76.000%;top:36.20%;width:24.000%;height:63.80%;--x:3cqw;--y:6.4cqw"><span style="background-size:416.67% auto;background-position:100.00% 100.00%"></span></div></div></div>
-        <span class="lb0" style="left:9cqw;top:15.6cqw">お店の名前</span><span class="lb0" style="left:4.4cqw;top:44cqw">営業時間・地図</span><span class="lb0" style="left:55cqw;top:44cqw">写真</span>
+        <span class="lb0" style="left:4.4cqw;bottom:calc(100% - 6cqw)">お店の名前</span><span class="lb0" style="left:0;top:70cqw">営業時間・地図</span><span class="lb0" style="left:56cqw;top:70cqw">写真</span>
         <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>できあがり</span><div class="cur"><svg viewBox="0 0 22 27" aria-hidden="true"><path d="M2 2v19l5-4.6 3.4 8 3.6-1.5-3.4-7.9H18z" fill="#fff" stroke="#1a1715" stroke-width="1.6"/></svg><b>なべ</b></div>
       </div></div>
     </div>

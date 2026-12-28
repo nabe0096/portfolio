@@ -105,6 +105,7 @@ bash deploy.sh
   - 「伸ばす」の総フォロワー（62万人。グラフと、説明文の `data-man`）は、上の数字の欄（`.num:first-child b`）を JS が読んで合わせる。手で直さない。80人・10万人は物語の数字なので変えない。いいねの数など、うその数字を画面に出さない
   - 企業向けパッケージは朱の横いっぱいの帯（`#package`）。その下の流れる帯の仕事の名前は、ページの中に載せている実績だけにする
   - `#products` は本物の画面を動かす：レシピAI `movie/top/himitsu.mp4`・出欠アプリ `images/naraigoto/parent_long.webp`（ゆっくり流れる。架空のクラブ）・ゲーム `movie/top/game.mp4`。アプリの画面を大きく変えたら撮り直す
+  - **サッカーとフットサルのルール（`#soccer-rule`・2026-12-28 社長「胸のエンブレムを外して、ポートフォリオの実績として。こういうのも作れるよ、みたいな」）**：映像 `movie/top/rule.mp4`・止まった絵 `images/top/m/rule.webp`・リンク先は**エンブレムなしの版** https://soccer-rule-sample.pages.dev/ 。チームの子どもたち用（soccer-rule.pages.dev・エンブレムつき）へはつながない。チーム名も書かない。映像の撮り直し（`tools/rec.cjs`）と公開（`deploy-muji.sh`）は `../サッカーとフットサルのルール/README.md`。作ったものが5つになったので、最後の盾はパソコンだけ横長の1段（`.feat-item--tate`）
   - 映像は音なしで、近づいてから読み込み、見えている間だけ動く。動きを減らす設定と JS なしでは、できあがりの絵で止まる。**写真の欄 `#photos` は動かさない**（画角を変えない決まり）
   - 道具は `_drafts/yoru-web/`（`build.py`＋`scene_top.py`＋`scene_top.css`＝トップ、`build2.py`＋`scene.py`＋`scene.css`＝ホームページ制作のページ。`scshot.mjs`＝コマ撮り・`func2.mjs`＝動きと押す所の検査・`game1.mjs`＝ゲームの録画）。`web-design-new.html` は確認用だった住所で、本番のページへ移すだけ
 - **`web-design.html`・`package.html` も同じ見た目（2026-12-23 社長「2つともそろえて」）。** 部品（ヘッダー・ボタン・見出し・紙の色の相談欄・フッター・折り返しのJS）はトップと同じ。片方の色や部品を変えたら3ページとも直す。前の版は `backups/20261223-before-yoru/`

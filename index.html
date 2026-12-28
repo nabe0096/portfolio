@@ -522,6 +522,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 /* 作ったもの：本物の画面が動く */
 .feat-img.fp{aspect-ratio:1/1;position:relative;container-type:inline-size;background:linear-gradient(160deg,#2a2420,#14110f)}.fp .sp{left:50%;top:9cqw;width:45cqw;height:97cqw;margin-left:-22.5cqw;border-width:1.2cqw;border-radius:6px;background:#fff;box-shadow:0 3cqw 8cqw rgba(0,0,0,.6)}.fp .sp video,.fp .sp img{position:absolute;left:0;top:0;width:100%;height:auto}.fp .sp video{height:100%;object-fit:cover;object-position:top}
 .feat-img.fg,.feat-item:last-child .feat-img{aspect-ratio:16/9}.feat-img.fg video{width:100%;height:100%;object-fit:cover}
+@media(min-width:760px){.feat-item--tate{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center}.feat-item--tate h3{margin-top:0}}
 /* 相談 */
 .contact{padding:120px 0 130px}
 @media(max-width:759px){.big-h{font-size:21vw}.sc-t .big-h+p{font-size:16px}.sec--hoka{padding:0 0 72px}.pk .wrap{grid-template-columns:minmax(0,1fr)}.pk .zero-n b{font-size:35vw}.pk .btn{width:100%}.contact{padding:76px 0 90px}}
@@ -801,7 +802,15 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
             <a class="chip" href="https://nabe0096.github.io/kotoba-game/" target="_blank" rel="noopener noreferrer">遊んでみる</a>
           </div>
         </article>
-        <article class="feat-item rv">
+        <article class="feat-item rv" id="soccer-rule">
+          <div class="feat-img fg"><video muted loop playsinline preload="none" data-seen="movie/top/rule.mp4" poster="images/top/m/rule.webp" aria-label="うさぎとくまが動いて、オフサイドのルールを教えているところ"></video></div>
+          <div class="feat-body">
+            <h3 class="m"><span class="nb">子ども向けの動く教材</span><span class="nb">「サッカーとフットサルのルール」</span></h3>
+            <p>立体のうさぎとくまが動いて、小学校低学年でもオフサイドが分かる教材。声とクイズつきです。学校や習い事の教材も、こんな形で作れます。</p>
+            <a class="chip" href="https://soccer-rule-sample.pages.dev/" target="_blank" rel="noopener noreferrer">動かしてみる</a>
+          </div>
+        </article>
+        <article class="feat-item feat-item--tate rv">
           <div class="feat-img"><img src="images/gin.webp" alt="YouTube Silver Creator Award" loading="lazy"></div>
           <div class="feat-body">
             <h3 class="m"><span class="nb">YouTube登録者</span><span class="nb">10万人の証</span></h3>

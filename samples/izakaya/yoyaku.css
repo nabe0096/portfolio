@@ -32,7 +32,7 @@
 @media(hover:hover){.ryo label:hover input:not(:checked):not(:disabled)+span,.koku button:not([aria-checked=true]):not(:disabled):hover,.cal td button:not(:disabled):not([aria-pressed=true]):hover{background:var(--ai);color:var(--kinari)}.yo .en-n button:hover{background:var(--sumi);color:var(--kinari)}}
 @media(max-width:1080px){.yo-g{grid-template-columns:minmax(0,1fr) 288px;gap:32px}.den{padding-inline:18px}.den dd{font-size:22px}.den p b{font-size:36px}.ryo{grid-template-columns:1fr 1fr}}
 @media(max-width:899px){
- .yo-tab{margin-top:-30px;margin-inline:calc(var(--px)*-1);padding-inline:12px}.yo-tab button{min-height:66px;font-size:19px;letter-spacing:.02em}
+ .yo-tab{margin-top:-30px;margin-inline:calc(var(--px)*-1);padding-inline:12px}.yo-tab button{min-height:66px;font-size:min(19px,4.9vw);letter-spacing:0;white-space:nowrap}
  .yo-g{grid-template-columns:minmax(0,1fr)}.yo-r{display:none}.f{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0 30px}.f h2{writing-mode:horizontal-tb;font-size:28px;letter-spacing:.06em}.f-err{margin-top:0}
  .ryo b{font-size:20px}.ryo span{min-height:84px}.koku{grid-template-columns:repeat(4,minmax(0,1fr))}.koku button{font-size:18px}.cal td button{height:58px}.cal td b{font-size:20px}.kb{gap:12px 16px;grid-template-columns:1fr auto}.kb-s{grid-column:1/-1;justify-self:start}.kb-s img{height:80px}
  .pl-a{grid-column:1/-1}.yo-c>dl{grid-template-columns:7em 1fr}.yo-c>dl>dt,.yo-c>dl>dd{padding:13px 12px}.yo-c>dl>dd{font-size:17px}.yo-o{grid-template-columns:minmax(0,1fr);gap:30px}.yo-ot .btn,.yo-c>.btn{min-width:0;width:100%}

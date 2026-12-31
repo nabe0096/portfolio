@@ -1,6 +1,7 @@
 /* ひので坂：24時間の時計・給与明細・1か月の休み・数字の絵・向いている仕事。日付と時刻は Kit（日本時間）から */
 (function () {
   'use strict';
+  window.JP_KEEP = ['送り迎え'];
   const { $, $$, el, calm } = Kit, D = document, root = D.documentElement, hm = t => { const m = Math.round((((t % 24) + 24) % 24) * 60); return Math.floor(m / 60) % 24 + ':' + String(m % 60).padStart(2, '0'); };
   const roll = (n, to) => { const from = +n.textContent.replace(/,/g, ''), t0 = performance.now(); cancelAnimationFrame(n._r); if (calm || from === to) { n.textContent = Kit.yen(to); return; } const f = t => { const p = Math.min(1, (t - t0) / 300), e = 1 - Math.pow(1 - p, 3); n.textContent = Kit.yen(from + (to - from) * e); if (p < 1) n._r = requestAnimationFrame(f); }; n._r = requestAnimationFrame(f); };
 

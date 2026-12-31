@@ -49,6 +49,6 @@ dialog{border:0;padding:0;color:inherit;background:none;max-width:none;max-heigh
 .mihon-go{display:grid;gap:12px;align-content:start}.mihon-go a{display:grid;place-items:center;min-height:62px;padding:10px 6px;font-size:clamp(13px,4.1vw,15px);letter-spacing:0;border-radius:3px;text-decoration:none;font-weight:700;text-align:center;background:#cf3a26;color:#fff}.mihon-go a+a{background:none;box-shadow:inset 0 0 0 1px #f3f0ea}.mihon small{display:block;font-size:14px;line-height:1.8;color:#b9b0a4}
 @media(hover:hover){.mihon li a:hover{color:#ff8a72}.mihon-go a:hover{opacity:.86}}
 @media(min-width:820px){.mihon-in{grid-template-columns:1.25fr 1fr}.mihon h2,.mihon small{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.js .rv{opacity:1;transform:none}.loader{display:none!important}.flow.go .flow-tr{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}/* 変化は0にしきる。少しでも残すと、見出しの測り直しがずれる */.js .rv{opacity:1;transform:none}.loader{display:none!important}.flow.go .flow-tr{animation:none}}
 @media print{.loader,.mihon{display:none!important}.js .rv{opacity:1;transform:none}}
 .fm-note{font-size:14px;line-height:1.7}

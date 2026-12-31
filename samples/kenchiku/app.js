@@ -1,7 +1,7 @@
 /* すみつけ工務店の動き。2つのページで使う（相談ページだけの物は mitsumori.js） */
 (function () {
   'use strict';
-  window.JP_KEEP = ['すみつけ', '見積もり', 'リフォーム', '見学会', '引き渡し'];
+  window.JP_KEEP = ['すみつけ', '見積もり', 'リフォーム', '見学会', '引き渡し', '外まわり'];
   const { $, $$, el, calm } = Kit, root = document.documentElement, S = window.Sumi = {};
   const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>', LR = '<svg viewBox="0 0 44 24" aria-hidden="true"><path d="M12 5 5 12l7 7M32 5l7 7-7 7"/></svg>';
 

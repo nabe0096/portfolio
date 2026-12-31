@@ -1,6 +1,7 @@
 /* CAFE LUMIÈRE の動き。時刻（8:00〜18:00）を1つ決めると、壁の色・窓の光・最初の写真・間取りに入る日が全部そろって変わる */
 (function () {
   'use strict';
+  window.JP_KEEP = ['量り売り'];
   const { $, $$, el, calm } = Kit, root = document.documentElement;
   const WEEK = [[['8:00', '18:00']], [['8:00', '18:00']], [], [['8:00', '18:00']], [['8:00', '18:00']], [['8:00', '18:00']], [['8:00', '18:00']]];
   const isOff = d => d.getDay() === 2 || (d.getDay() === 3 && d.getDate() > 7 && d.getDate() < 15);

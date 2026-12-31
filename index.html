@@ -1173,14 +1173,16 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 </script>
 <script>
 /* 別のページや名刺から来たとき：どこから来たかをメールの「入口」に残し、相談の内容に印を付ける
-   package.html の相談ボタン＝?kind=package（2026-11-24）／名刺のQR＝?src=meishi（2026-12-23） */
+   package.html の相談ボタン＝?kind=package（2026-11-24）／名刺のQR＝?src=meishi（2026-12-23）／業種別の見本＝?kind=web&src=mihon-<業種>（2026-12-31） */
 (function(){
   var f=document.getElementById('contact-form');if(!f)return;
   var q=new URLSearchParams(location.search),s=document.getElementById('cf-src');
-  var KIND={package:['半年まるごとパッケージ','企業向けパッケージのページ（package.html）']},SRC={meishi:'名刺のQR'};
-  var k=KIND[q.get('kind')],from=SRC[q.get('src')];
+  var KIND={package:['半年まるごとパッケージ','企業向けパッケージのページ（package.html）']},SRC={meishi:'名刺のQR'},
+    M={kenchiku:'建築・リフォーム',izakaya:'居酒屋',bakery:'パン屋',biyou:'美容室',ramen:'ラーメン屋',hoikuen:'保育園',yane:'屋根・板金',cafe:'カフェ',taiko:'習いごと',kaigo:'介護の採用',yakyu:'少年野球'};
+  KIND.web=['ホームページ制作','ホームページ制作のページ'];
+  var k=KIND[q.get('kind')],m=(q.get('src')||'').match(/^mihon-(\w+)$/),from=m&&M[m[1]]?'ホームページの見本（'+M[m[1]]+'）':SRC[q.get('src')];
   if(from)s.value=from;
-  if(k){var c=f.querySelector('input[name="ご相談の内容"][value="'+k[0]+'"]');if(c)c.checked=true;s.value=k[1]}
+  if(k){var c=f.querySelector('input[name="ご相談の内容"][value="'+k[0]+'"]');if(c)c.checked=true;if(!from)s.value=k[1]}
 })();
 </script>
 <script>

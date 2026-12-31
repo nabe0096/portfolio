@@ -1,0 +1,43 @@
+/* 問い合わせ：券売機のボタンで用件を選ぶ → 下の口から、紙の券（入力欄）が出てくる */
+.cf{padding-top:calc(var(--head) + 26px)}
+.cf form{min-width:0}
+.f.yo{position:relative;z-index:3}
+.mc--3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 -8px;padding:12px}
+.mc--3 .kb{grid-column:auto;grid-row:auto;grid-template-rows:auto 1fr}.mc--3 .kb img{aspect-ratio:1/1;height:auto}.mc--3 .kb-l{padding:10px 4px;text-align:center}.mc--3 .kb-l b{font-size:clamp(17px,5.1vw,22px)}
+.kb[data-yo=press] img{object-position:50% 30%}
+.mo{position:relative;z-index:2;height:34px;margin:12px -8px 0;border-radius:3px;background-color:var(--i2);background-image:var(--grain),linear-gradient(180deg,#5a544c,#26231f);box-shadow:inset 0 0 0 1px #6b645b}
+.mo i{position:absolute;left:14px;right:14px;bottom:7px;height:10px;border-radius:2px;background:#000;box-shadow:0 1px 0 #6b645b}
+.pw{position:relative;z-index:2;overflow:hidden;margin:-17px 12px 0}
+.pp{--z:16px;background:var(--w);color:#16110d;padding:30px 18px 52px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--z) 100%}
+.pp.out{animation:ppout .62s cubic-bezier(.2,.75,.25,1) both}@keyframes ppout{from{transform:translateY(-100%)}}
+.pp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-family:var(--f);line-height:1.1;padding-bottom:12px;border-bottom:3px solid var(--r)}.pp-h b{font-weight:400;font-size:min(38px,8.8vw);white-space:nowrap}.pp-h i{font-style:normal;font-size:min(20px,5vw);white-space:nowrap}
+.fl{display:block;font-family:var(--f);font-size:23px;line-height:1.3;padding-bottom:9px}.fl small{font-family:"Noto Sans JP",sans-serif;font-size:14px;color:#5b5145}.fl .k-nb:first-child{margin-right:12px}
+.pp input[type=text],.pp input[type=tel],.pp input[type=email],.pp textarea{display:block;width:100%;min-height:56px;padding:12px 14px;font-size:17px;line-height:1.7;background:#fffdf7;border:1.5px solid #16110d;border-radius:2px;color:#16110d}.pp textarea{resize:vertical}
+.pp :is(input,textarea):focus{outline:3px solid var(--r);outline-offset:0;border-color:var(--r)}
+.pp .bad :is(input:not([type=radio]):not([type=checkbox]),textarea){border-color:#b3270a;background:#fff1ea}
+.f-err{margin-top:8px;font-size:15px;line-height:1.6;color:#a8240a;font-weight:700}
+.yo .f-err{color:#ff8a72}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch label{display:block;cursor:pointer;position:relative}.ch input,.wg input{position:absolute;opacity:0;pointer-events:none}
+.ch span,.wg span{display:grid;place-items:center;min-height:52px;padding:6px 4px;border:1.5px solid #16110d;border-radius:2px;background:#fffdf7;font:400 20px/1.2 var(--f);text-align:center;transition:background .1s,color .1s}
+.ch :checked+span,.wg :checked+span{background:var(--rb);border-color:var(--rb);color:#fff}
+.ch label:has(:focus-visible) span,.wg label:has(:focus-visible) span{outline:3px solid var(--r);outline-offset:2px}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.wd{display:grid;grid-template-columns:26px repeat(2,minmax(0,1fr));gap:5px;align-items:center}.wd b{font:400 23px/1 var(--f)}.wd label{cursor:pointer;position:relative}.wd span{min-height:48px}
+.wg-y{font-family:var(--f);font-size:20px;line-height:1.3;margin-top:14px;min-height:1.3em}.wg-y b{font-weight:400;font-size:34px;color:#b32d0c;margin:0 3px 0 8px}
+.pp .hak{width:100%;margin-top:4px}
+.fm-ck .mo,.fm-ok .mo{margin-top:0}
+.pp h2{font-family:var(--f);font-weight:400;font-size:32px;line-height:1.2;padding-bottom:12px;border-bottom:3px solid var(--r)}
+.pp dl{display:grid;grid-template-columns:minmax(0,1fr)}.pp dt{font-family:var(--f);font-size:19px;line-height:1.3;color:#5b5145;padding-top:13px}.pp dd{padding:3px 0 13px;border-bottom:1px solid #b9ae9c;font-size:17px;line-height:1.7}
+.fm-note{margin:26px 12px 0;font-size:15px;text-align:center;color:#d6cfc3}
+.cb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:30px 12px 0}.fm-note+.cb{margin-top:14px}.cb--1{grid-template-columns:minmax(0,1fr)}
+.pp-no{font-family:var(--f);line-height:1;display:grid;gap:10px}.pp-no span{font-size:22px}.pp-no b{font-weight:400;font-size:clamp(70px,23vw,150px);color:#bd3411;letter-spacing:.01em;white-space:nowrap}
+.pp-w{font-family:var(--f);font-size:23px;line-height:1.4;padding:14px 0;border-block:1px solid var(--r)}.pp-w .k-nb{margin-right:1em}.pp-t{font-size:15px;line-height:1.9}
+@media(min-width:560px){.mc--3{margin:0;padding:18px;gap:14px}.mc--3 .kb img{aspect-ratio:4/3}.mc--3 .kb-l b{font-size:clamp(25px,3.2vw,38px)}.mc--3 .kb-l{padding:13px 8px 14px}.mo{margin-inline:0}
+  .pp{padding:44px clamp(26px,5vw,60px) 72px;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px}.f--w,.pp-h,.pp h2,.pp dl,.pp>p{grid-column:1/-1}.pw{margin-inline:clamp(18px,5vw,74px)}.cb{margin-inline:clamp(18px,5vw,74px)}
+  .ch{grid-template-columns:repeat(3,minmax(0,1fr))}.ch--4{grid-template-columns:repeat(4,minmax(0,1fr))}.ch--2{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-h b{font-size:50px}
+  .wg{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.wd{grid-template-columns:minmax(0,1fr);text-align:center}.wd b{padding-bottom:3px}
+  .pp dl{grid-template-columns:auto minmax(0,1fr)}.pp dt,.pp dd{padding:15px 0;border-bottom:1px solid #b9ae9c}.pp dt{padding-right:34px;font-size:21px;line-height:1.38}.pp h2{font-size:42px}}
+@media(min-width:900px){.cf{padding-top:54px}.cf .mc--3 .kb img{aspect-ratio:16/8.6}}
+@media(max-width:374px){.ch span,.wg span{font-size:17px}.fl{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.pp.out{animation:none}}

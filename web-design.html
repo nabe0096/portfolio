@@ -608,6 +608,14 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .wv{margin-top:32px;gap:30px}.wv-c{grid-template-columns:1fr;min-height:0}.wv-c .chip{grid-column:1;grid-row:auto;justify-self:start}.wv-l ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.wv-l a{font-size:12px}
 .inc{gap:8px}.inc li{font-size:14px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){.tick div,.gr,.wy::after,.vf .rec::before{animation:none}.wy::after{opacity:0}}
+/* 業種別の見本（ここから mihon） */
+.mh{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}.mh-l ul{gap:16px 12px}.mh .wv-v .br div,.mh .wv-v .sp{background:#1b1816}
+.mh .wv-v img,.mh .wv-v video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}.mh .wv-v video{opacity:0;transition:opacity .3s}.mh .wv-v video.on{opacity:1}
+.wv-l a.mh-x>span{display:grid;place-items:center;aspect-ratio:8/5;background:var(--sumi3)}.mh-x b{font-size:17px;font-weight:600}.wv-l a.mh-x>span::after{display:none}
+.wv-l a.go2>span:first-child::after{animation:go1 var(--t,9s) linear forwards}
+@media(min-width:1000px){#works .wv-l ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}}
+@media(max-width:999px){.mh{grid-template-columns:1fr}.mh-r{order:-1}.mh-l ul{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:759px){.mh-l ul{grid-template-columns:repeat(3,minmax(0,1fr))}.mh-x b{font-size:14px}}
+/* mihon ここまで */
 </style>
 </head>
 <body>
@@ -619,6 +627,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     <nav class="nav" id="nav" aria-label="メニュー">
       <a href="#price">料金</a>
       <a href="#works">制作事例</a>
+      <a href="#mihon">業種別の見本</a>
       <a href="#flow">公開までの流れ</a>
       <a href="#faq">よくある質問</a>
       <a href="package.html">企業向けパッケージ</a>
@@ -682,7 +691,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
         <div class="adr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><u data-type="あなたのお店.com" data-at="500">あなたのお店.com</u></div>
         <span class="lin"></span>
         <span class="nd nd1" style="top:17.0cqw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>ドメイン</span><span class="nd nd2" style="top:32.4cqw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>サーバー</span><span class="nd nd3" style="top:47.8cqw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>暗号化</span><span class="nd nd4" style="top:63.2cqw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>検索の設定</span>
-        <div class="br"><i></i><img src="images/web/m/cafe-long.webp" alt="" width="1040" height="3494" loading="lazy"></div>
+        <div class="br"><i></i><img src="images/web/m/cafe-long.webp?v=2" alt="" width="1040" height="3494" loading="lazy"></div>
         <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>公開しました</span>
       </div></div>
     </div>
@@ -718,14 +727,26 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
       <div class="wv rv">
         <div><div class="wv-s"><a class="wv-v" href="https://burger-house-u.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="BURGER HOUSE Uのサイトを見る"><span class="br"><i></i><div><img id="wv-pc" src="images/web/m/burger-long.webp" alt="BURGER HOUSE Uのホームページ" width="1040" height="3494" loading="lazy" data-roll="26000"></div></span><span class="sp"><img id="wv-sp" src="images/web/m/burger-sp-long.webp" alt="" width="440" height="2933" loading="lazy" data-roll="20000"></span></a></div>
           <div class="wv-c" aria-live="polite"><h3 class="m" id="wv-h">BURGER HOUSE U</h3><p id="wv-p">和のハンバーガー店。営業中の表示やメニューを、スマホで迷わず見られます。</p><a class="chip" id="wv-a" href="https://burger-house-u.pages.dev/" target="_blank" rel="noopener noreferrer">サイトを見る</a></div></div>
-        <div class="wv-l"><h3>作ったホームページ</h3><ul><li><a href="https://burger-house-u.pages.dev/" target="_blank" rel="noopener noreferrer" data-w="burger" data-p="和のハンバーガー店。営業中の表示やメニューを、スマホで迷わず見られます。" data-sp="1" data-s="0" aria-current="true"><span><img src="images/pop/w-burger.webp" alt="" width="1000" height="625" loading="lazy"></span>BURGER HOUSE U</a></li><li><a href="https://marushin-ramen.pages.dev/" target="_blank" rel="noopener noreferrer" data-w="marushin" data-p="昭和38年創業のラーメン店。お取り寄せへの入口を大きく置きました。" data-sp="1" data-s="0"><span><img src="images/pop/w-marushin.webp" alt="" width="1000" height="625" loading="lazy"></span>丸新ラーメン</a></li><li><a href="https://nabe0096.github.io/hibinone-photo-studio/" target="_blank" rel="noopener noreferrer" data-w="hibinone" data-p="出張撮影スタジオ。写真が主役になる、余白の大きいデザイン。" data-sp="0" data-s="0"><span><img src="images/pop/w-hibinone.webp" alt="" width="1000" height="625" loading="lazy"></span>ヒビノネ写真館</a></li><li><a href="https://mj-gourmet.jp/" target="_blank" rel="noopener noreferrer" data-w="mj" data-p="地域の飲食店を、写真を大きく使って紹介するページ。" data-sp="0" data-s="0"><span><img src="images/pop/w-mj.webp" alt="" width="1000" height="625" loading="lazy"></span><span class="nb">都城グルメ</span><span class="nb">応援プロジェクト</span></a></li><li><a href="https://www.monaforca.com/" target="_blank" rel="noopener noreferrer" data-w="monaforca" data-p="フットサル・サッカークラブ。無料体験の申し込みまで迷わない構成。" data-sp="0" data-s="0"><span><img src="images/pop/w-monaforca.webp" alt="" width="1000" height="625" loading="lazy"></span>MONAFORCA</a></li></ul>
-          <h3>業種別のデザイン見本</h3><ul><li><a href="https://nabe0096.github.io/portfolio-architecture-sample/" target="_blank" rel="noopener noreferrer" data-w="architecture" data-p="デザインの見本です。" data-sp="0" data-s="1"><span><img src="images/pop/w-architecture.webp" alt="" width="1000" height="625" loading="lazy"></span>建設業</a></li><li><a href="https://nabe0096.github.io/portfolio-izakaya-sample/" target="_blank" rel="noopener noreferrer" data-w="izakaya" data-p="デザインの見本です。" data-sp="0" data-s="1"><span><img src="images/pop/w-izakaya.webp" alt="" width="1000" height="625" loading="lazy"></span>居酒屋</a></li><li><a href="https://nabe0096.github.io/portfolio-cafe-sample/" target="_blank" rel="noopener noreferrer" data-w="cafe" data-p="デザインの見本です。" data-sp="0" data-s="1"><span><img src="images/pop/w-cafe.webp" alt="" width="1000" height="625" loading="lazy"></span>カフェ</a></li><li><a href="https://nabe0096.github.io/portfolio-beauty-sample/" target="_blank" rel="noopener noreferrer" data-w="beauty" data-p="デザインの見本です。" data-sp="0" data-s="1"><span><img src="images/pop/w-beauty.webp" alt="" width="1000" height="625" loading="lazy"></span>美容室</a></li><li><a href="https://nabe0096.github.io/portfolio-bakery-sample/" target="_blank" rel="noopener noreferrer" data-w="bakery" data-p="デザインの見本です。" data-sp="0" data-s="1"><span><img src="images/pop/w-bakery.webp" alt="" width="1000" height="625" loading="lazy"></span>パン屋</a></li><li><a href="https://nabe0096.github.io/portfolio-hoikuen-sample/" target="_blank" rel="noopener noreferrer" data-w="hoikuen" data-p="デザインの見本です。" data-sp="0" data-s="1"><span><img src="images/pop/w-hoikuen.webp" alt="" width="1000" height="625" loading="lazy"></span>保育園</a></li></ul></div>
+        <div class="wv-l"><h3>作ったホームページ</h3><ul><li><a href="https://burger-house-u.pages.dev/" target="_blank" rel="noopener noreferrer" data-w="burger" data-p="和のハンバーガー店。営業中の表示やメニューを、スマホで迷わず見られます。" data-sp="1" data-s="0" aria-current="true"><span><img src="images/pop/w-burger.webp" alt="" width="1000" height="625" loading="lazy"></span>BURGER HOUSE&nbsp;U</a></li><li><a href="https://marushin-ramen.pages.dev/" target="_blank" rel="noopener noreferrer" data-w="marushin" data-p="昭和38年創業のラーメン店。お取り寄せへの入口を大きく置きました。" data-sp="1" data-s="0"><span><img src="images/pop/w-marushin.webp" alt="" width="1000" height="625" loading="lazy"></span>丸新ラーメン</a></li><li><a href="https://nabe0096.github.io/hibinone-photo-studio/" target="_blank" rel="noopener noreferrer" data-w="hibinone" data-p="出張撮影スタジオ。写真が主役になる、余白の大きいデザイン。" data-sp="0" data-s="0"><span><img src="images/pop/w-hibinone.webp" alt="" width="1000" height="625" loading="lazy"></span>ヒビノネ写真館</a></li><li><a href="https://mj-gourmet.jp/" target="_blank" rel="noopener noreferrer" data-w="mj" data-p="地域の飲食店を、写真を大きく使って紹介するページ。" data-sp="0" data-s="0"><span><img src="images/pop/w-mj.webp" alt="" width="1000" height="625" loading="lazy"></span><span class="nb">都城グルメ</span><span class="nb">応援プロジェクト</span></a></li><li><a href="https://www.monaforca.com/" target="_blank" rel="noopener noreferrer" data-w="monaforca" data-p="フットサル・サッカークラブ。無料体験の申し込みまで迷わない構成。" data-sp="0" data-s="0"><span><img src="images/pop/w-monaforca.webp" alt="" width="1000" height="625" loading="lazy"></span>MONAFORCA</a></li></ul></div>
       </div>
-      <div class="notes fine rv"><p>※「見本」はサンプルサイトです。店舗名・文章・画像はサンプル用の内容を含みます。</p></div>
     </div>
   </section>
 
-  <section class="sec sec--2" id="compare">
+  <!-- 業種別の見本：ここから（web_design_ran.py が作る） -->
+  <section class="sec sec--2" id="mihon">
+    <div class="wrap">
+      <h2 class="h2 m rv">業種別の見本</h2>
+      <div class="wv mh rv">
+        <div class="wv-l mh-l"><ul><li><a href="samples/kenchiku/" target="_blank" rel="noopener" data-m="kenchiku" data-p="図面から完成までを動かして見られます。直す場所を選ぶと、費用の目安も出ます。" aria-current="true"><span><img src="images/web/mihon/kenchiku.webp" alt="" width="800" height="500" loading="lazy"></span>建築・リフォーム</a></li><li><a href="samples/izakaya/" target="_blank" rel="noopener" data-m="izakaya" data-p="画面を送ると串が焼けます。宴会の合計を出して、そのまま予約へ。"><span><img src="images/web/mihon/izakaya.webp" alt="" width="800" height="500" loading="lazy"></span>居酒屋</a></li><li><a href="samples/bakery/" target="_blank" rel="noopener" data-m="bakery" data-p="パンを押すと中が見えます。次の焼き上がりも、取り置きもこの1枚で。"><span><img src="images/web/mihon/bakery.webp" alt="" width="800" height="500" loading="lazy"></span>パン屋</a></li><li><a href="samples/biyou/" target="_blank" rel="noopener" data-m="biyou" data-p="髪の色を画面で試せます。美容師と時間を選んで、そのまま予約。"><span><img src="images/web/mihon/biyou.webp" alt="" width="800" height="500" loading="lazy"></span>美容室</a></li><li><a href="samples/ramen/" target="_blank" rel="noopener" data-m="ramen" data-p="押せる券売機から食券が出ます。混み具合とスープの残りも一目で。"><span><img src="images/web/mihon/ramen.webp" alt="" width="800" height="500" loading="lazy"></span>ラーメン屋</a></li><li><a href="samples/hoikuen/" target="_blank" rel="noopener" data-m="hoikuen" data-p="生まれた月を入れると、入る組が分かります。見学の予約もできます。"><span><img src="images/web/mihon/hoikuen.webp" alt="" width="800" height="500" loading="lazy"></span>保育園</a></li><li><a href="samples/yane/" target="_blank" rel="noopener" data-m="yane" data-p="家の絵の気になる所を押すと、急ぎ度と費用の目安が出ます。写真で相談できます。"><span><img src="images/web/mihon/yane.webp" alt="" width="800" height="500" loading="lazy"></span>屋根・板金</a></li><li><a href="samples/cafe/" target="_blank" rel="noopener" data-m="cafe" data-p="時刻で店の光が変わります。間取りから席を選んで予約できます。"><span><img src="images/web/mihon/cafe.webp" alt="" width="800" height="500" loading="lazy"></span>カフェ</a></li><li><a href="samples/taiko/" target="_blank" rel="noopener" data-m="taiko" data-p="太鼓を画面でたたけます。年齢に合うクラスと、体験の予約。"><span><img src="images/web/mihon/taiko.webp" alt="" width="800" height="500" loading="lazy"></span>習いごと</a></li><li><a href="samples/kaigo/" target="_blank" rel="noopener" data-m="kaigo" data-p="24時間の仕事が時計で分かります。応募は1問ずつ答えるだけ。"><span><img src="images/web/mihon/kaigo.webp" alt="" width="800" height="500" loading="lazy"></span>介護の採用</a></li><li><a href="samples/yakyu/" target="_blank" rel="noopener" data-m="yakyu" data-p="スコアボードがそのままメニュー。会費と当番のことも、はっきり。"><span><img src="images/web/mihon/yakyu.webp" alt="" width="800" height="500" loading="lazy"></span>少年野球</a></li><li><a class="mh-x" href="#contact"><span><b class="m">ほかの業種</b></span>相談する</a></li></ul></div>
+        <div class="mh-r"><div class="wv-s"><a class="wv-v" id="mh-v" href="samples/kenchiku/" target="_blank" rel="noopener" aria-label="建築・リフォームの見本を開く"><span class="br"><i></i><div><img src="images/web/mihon/kenchiku.webp" alt="" width="800" height="500" loading="lazy"><video muted playsinline preload="none"></video></div></span><span class="sp"><img src="images/web/mihon/kenchiku-sp.webp" alt="" width="390" height="844" loading="lazy"><video muted loop playsinline preload="none"></video></span></a></div>
+          <div class="wv-c" aria-live="polite"><h3 class="m" id="mh-h">建築・リフォーム</h3><p id="mh-p">図面から完成までを動かして見られます。直す場所を選ぶと、費用の目安も出ます。</p><a class="chip" id="mh-a" href="samples/kenchiku/" target="_blank" rel="noopener">見本を開く</a></div></div>
+      </div>
+      <div class="notes fine rv"><p>※店名・人・値段は架空です。写真はイメージです。</p></div>
+    </div>
+  </section>
+<!-- 業種別の見本：ここまで -->
+
+  <section class="sec" id="compare">
     <div class="wrap">
       <div class="duo duo--vs">
         <figure class="duo-ph rv"><img src="images/web/tate.webp?v=2" alt="YouTubeの銀の盾。なべのだいどころ。の登録者10万人の記念" width="900" height="1200" loading="lazy"></figure>
@@ -846,10 +867,21 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   function swap(im,src,cb){im.style.opacity=0;var t=new Image();t.onload=function(){setTimeout(function(){if(im._a){im._a.cancel();im._a=null}im.src=src;im.onload=function(){im.style.opacity=1;if(im._v!==false)roll(im);cb&&cb()}},260)};t.src=src}
   function show(k){n=k;var a=ls[k],u=a.href,h=a.textContent.trim();ls.forEach(function(x){x.removeAttribute('aria-current');x.classList.remove('go1')});a.setAttribute('aria-current','true');
     swap(pc,'images/web/m/'+a.dataset.w+'-long.webp');pc.alt=h+'のホームページ';if(a.dataset.sp==='1'){swap(sp,'images/web/m/'+a.dataset.w+'-sp-long.webp');phone.classList.remove('off')}else phone.classList.add('off');
-    document.getElementById('wv-h').innerHTML=a.lastElementChild===a.firstElementChild?h:a.innerHTML.replace(/^<span>.*?<\/span>/,'');document.getElementById('wv-p').textContent=a.dataset.p;var c=document.getElementById('wv-a');c.href=big.href=u;c.textContent=a.dataset.s==='1'?'見本を見る':'サイトを見る';big.setAttribute('aria-label',h+'の'+c.textContent)}
+    document.getElementById('wv-h').innerHTML=a.lastElementChild===a.firstElementChild?h:a.innerHTML.replace(/^<span>.*?<\/span>/,'');document.getElementById('wv-p').textContent=a.dataset.p;var c=document.getElementById('wv-a');c.href=big.href=u;big.setAttribute('aria-label',h+'の'+c.textContent)}
   function tick(){clearTimeout(tm);if(!auto||!seen)return;ls[n].classList.add('go1');tm=setTimeout(function(){show((n+1)%5);tick()},9000)}
   ls.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();auto=false;clearTimeout(tm);show(i);if(innerWidth<1000)big.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})})});
   if(!calm)new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen)tick();else{clearTimeout(tm);ls[n].classList.remove('go1')}},{threshold:.3}).observe(big);
+  /* 業種別の見本：小さい絵を押すと、その見本が動く。見えている間だけ読み込む */
+  (function(){var b=document.querySelector('.mh');if(!b)return;var ls=[].slice.call(b.querySelectorAll('a[data-m]')),big=document.getElementById('mh-v'),im=big.querySelectorAll('img'),vd=big.querySelectorAll('video'),k=0,auto=true,seen=false,light=calm||(navigator.connection&&navigator.connection.saveData);
+    function play(i,src){var v=vd[i];v.classList.remove('on');v.pause();if(light)return;v.src=src;v.onplaying=function(){v.classList.add('on')};var p=v.play();if(p)p.catch(function(){})}
+    function run(){var m=ls[k].dataset.m;play(0,'movie/mihon/'+m+'.mp4');play(1,'movie/mihon/'+m+'-sp.mp4')}
+    function show(i,go){k=i;var a=ls[i],m=a.dataset.m,h=a.textContent.trim();ls.forEach(function(x){x.removeAttribute('aria-current');x.classList.remove('go2')});a.setAttribute('aria-current','true');im[0].src='images/web/mihon/'+m+'.webp';im[1].src='images/web/mihon/'+m+'-sp.webp';
+      document.getElementById('mh-h').textContent=h;document.getElementById('mh-p').textContent=a.dataset.p;big.href=document.getElementById('mh-a').href=a.href;big.setAttribute('aria-label',h+'の見本を開く');if(go)run()}
+    vd[0].addEventListener('loadedmetadata',function(){if(auto&&seen){ls[k].style.setProperty('--t',vd[0].duration+'s');ls[k].classList.add('go2')}});
+    vd[0].addEventListener('ended',function(){if(auto&&seen)show((k+1)%ls.length,true);else{vd[0].currentTime=0;vd[0].play().catch(function(){})}});
+    ls.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();auto=false;show(i,true);if(innerWidth<1000)big.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})})});
+    if(!light)new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen){if(!vd[0].src)run();else[].forEach.call(vd,function(v){v.play().catch(function(){})})}else{[].forEach.call(vd,function(v){v.pause()});ls[k].classList.remove('go2')}},{threshold:.25}).observe(big);
+  })();
 })();
 </script>
 </main>

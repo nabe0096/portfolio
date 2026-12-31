@@ -1,0 +1,54 @@
+/* kit.css — 見本サイト共通の土台。色・字・並びは各サイトの style.css で決める */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--head,72px)}
+html.lock{overflow:hidden;padding-right:var(--bar,0px)}
+body{margin:0;overflow-wrap:anywhere;line-break:strict;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+img,video,svg,canvas{display:block;max-width:100%}img{height:auto}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+table{border-collapse:collapse}address{font-style:normal}
+input,select,textarea{border-radius:0;-webkit-appearance:none;appearance:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.k-nb{display:inline-block}.k-nw{white-space:nowrap}
+/* 言葉の途中で折らない（kit-jp.js が付ける） */
+.jp-wrap{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+jp-keep,jp-nb{white-space:nowrap}jp-keep wbr{display:none}jp-keep[data-wide],jp-nb[data-wide]{white-space:normal}jp-keep[data-wide] wbr{display:inline}jp-box{display:block;min-width:0}
+html.jp-measure .jp-wrap,html.jp-measure h1,html.jp-measure h2,html.jp-measure h3,html.jp-measure h4{overflow-wrap:normal!important}html.jp-measure body{overflow-x:hidden}
+/* 最初の画面の幕。JSが動かなくても4秒で必ず外れる */
+.loader{display:none}.js:not(.seen) .loader{position:fixed;inset:0;z-index:900;display:grid;place-items:center;animation:loader-safe 0s 4s forwards}
+@keyframes loader-safe{to{visibility:hidden;pointer-events:none}}
+.loader[data-off]{display:none!important}
+/* 画面に入ったら出す（.rv）。動きの形は各サイトで上書きしてよい */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.js .rv.in{opacity:1;transform:none}
+/* 横に流れる写真（Instagram）。指やマウスが当たっても止めない */
+.flow{--g:12px;overflow:hidden}.flow-tr{display:flex;width:max-content}.flow-in{display:flex;flex:none;gap:var(--g);padding-right:var(--g)}
+.flow-in>*{flex:none;display:block}.flow-in img{width:100%;aspect-ratio:1;object-fit:cover}
+.flow.go .flow-tr{animation:flow var(--t,60s) linear infinite}.flow.go.back .flow-tr{animation-direction:reverse}.flow.off .flow-tr{animation-play-state:paused}
+@keyframes flow{to{transform:translate3d(calc(var(--w,50%)*-1),0,0)}}
+.flow.hand{overflow-x:auto;scrollbar-width:thin}
+/* 窓 */
+dialog{border:0;padding:0;color:inherit;background:none;max-width:none;max-height:none}dialog:focus,dialog:focus-visible{outline:none}
+.lb{position:fixed;inset:0;width:100%;height:100%;margin:0}.lb::backdrop{background:rgba(8,8,8,.93)}
+.lb[open]{display:grid;place-items:center;animation:lb .25s ease}@keyframes lb{from{opacity:0}}
+.lb figure{display:grid;justify-items:center;gap:14px;max-width:min(1200px,92vw);pointer-events:none}.lb img{width:auto;height:auto;max-width:min(1200px,92vw);max-height:76vh;max-height:76svh;object-fit:contain}
+.lb figcaption{color:#fff;font-size:15px;line-height:1.7;text-align:center;min-height:1.7em}
+.lb button{position:absolute;width:52px;height:52px;display:grid;place-items:center;color:#fff;background:rgba(20,20,20,.55)}.lb button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lb-x{top:max(12px,env(safe-area-inset-top));right:12px}.lb-p{left:8px;top:50%;margin-top:-26px}.lb-n{right:8px;top:50%;margin-top:-26px}.lb-c{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:13px;pointer-events:none}
+@media(max-width:719px){.lb-p,.lb-n{top:auto;bottom:max(44px,calc(env(safe-area-inset-bottom) + 36px));margin:0}.lb-p{left:calc(50% - 64px)}.lb-n{right:calc(50% - 64px)}}
+/* お知らせ（見本です。本番では…） */
+.toast{position:fixed;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 76px));z-index:950;width:max-content;max-width:min(520px,calc(100vw - 32px));padding:14px 20px;background:#111;color:#fff;font-size:15px;line-height:1.7;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22);transform:translate(-50%,12px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* 入力の誤り */
+.f-err{display:none}.f.bad .f-err{display:block}
+/* ページの終わり：見本の説明（お店の世界とは分ける。どのサイトでも同じ形） */
+.mihon{position:relative;z-index:2;background:#0e0d0c;color:#f3f0ea;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:15px;line-height:1.8;padding:56px 20px calc(56px + env(safe-area-inset-bottom));font-weight:400;letter-spacing:.02em}
+.mihon-in{max-width:1080px;margin:auto;display:grid;gap:28px 56px;grid-template-columns:1fr}.mihon h2{font-size:22px;line-height:1.6;font-weight:700;color:#fff;margin:0;letter-spacing:.02em;font-family:inherit}
+.mihon ul{display:grid;gap:0;border-top:1px solid #3a3530}.mihon li{border-bottom:1px solid #3a3530}.mihon li a,.mihon li span{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 2px;text-decoration:none;color:#f3f0ea}.mihon li a::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;margin-right:4px;border-right:1.5px solid #ff8a72;border-bottom:1.5px solid #ff8a72;transform:rotate(-45deg)}
+.mihon-go{display:grid;gap:12px;align-content:start}.mihon-go a{display:grid;place-items:center;min-height:62px;padding:10px 6px;font-size:clamp(13px,4.1vw,15px);letter-spacing:0;border-radius:3px;text-decoration:none;font-weight:700;text-align:center;background:#cf3a26;color:#fff}.mihon-go a+a{background:none;box-shadow:inset 0 0 0 1px #f3f0ea}.mihon small{display:block;font-size:14px;line-height:1.8;color:#b9b0a4}
+@media(hover:hover){.mihon li a:hover{color:#ff8a72}.mihon-go a:hover{opacity:.86}}
+@media(min-width:820px){.mihon-in{grid-template-columns:1.25fr 1fr}.mihon h2,.mihon small{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.js .rv{opacity:1;transform:none}.loader{display:none!important}.flow.go .flow-tr{animation:none}}
+@media print{.loader,.mihon{display:none!important}.js .rv{opacity:1;transform:none}}
+.fm-note{font-size:14px;line-height:1.7}

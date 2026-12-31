@@ -863,7 +863,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
     addEventListener('load',function(){all('.hero--web .dv').forEach(function(d){if(!d.offsetWidth)return;var i=new Image();i.className='lg';i.alt='';i.dataset.roll=d.dataset.ms;i.onload=function(){d.appendChild(i);requestAnimationFrame(function(){i.classList.add('on');ro.observe(i)})};i.src=d.dataset.lg})});
   }
   /* 制作事例：小さい絵を押すと、大きい画面が入れ替わる */
-  var box=document.querySelector('.wv'),ls=all('.wv-l a'),pc=document.getElementById('wv-pc'),sp=document.getElementById('wv-sp'),phone=sp.parentElement,n=0,auto=!calm,tm,seen=false,big=box.querySelector('.wv-v');
+  var box=document.querySelector('.wv'),ls=all('#works .wv-l a'),pc=document.getElementById('wv-pc'),sp=document.getElementById('wv-sp'),phone=sp.parentElement,n=0,auto=!calm,tm,seen=false,big=box.querySelector('.wv-v');
   function swap(im,src,cb){im.style.opacity=0;var t=new Image();t.onload=function(){setTimeout(function(){if(im._a){im._a.cancel();im._a=null}im.src=src;im.onload=function(){im.style.opacity=1;if(im._v!==false)roll(im);cb&&cb()}},260)};t.src=src}
   function show(k){n=k;var a=ls[k],u=a.href,h=a.textContent.trim();ls.forEach(function(x){x.removeAttribute('aria-current');x.classList.remove('go1')});a.setAttribute('aria-current','true');
     swap(pc,'images/web/m/'+a.dataset.w+'-long.webp');pc.alt=h+'のホームページ';if(a.dataset.sp==='1'){swap(sp,'images/web/m/'+a.dataset.w+'-sp-long.webp');phone.classList.remove('off')}else phone.classList.add('off');

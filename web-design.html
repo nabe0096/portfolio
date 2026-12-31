@@ -299,17 +299,18 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .crumb a{text-underline-offset:4px;padding:6px 0}
 .hero-ft .yen{font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;letter-spacing:0;margin-top:10px}.hero-ft .yen b{font-family:"Shippori Mincho B1",serif;font-size:64px;line-height:1.2;margin:0 .1em}
 .hero-ft .fl--s{font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px;letter-spacing:0}
-/* 最初の画面（作ったホームページ） */
-.hero--web{background:radial-gradient(90% 80% at 30% 30%,#2b241e 0,#14110f 60%,#0e0d0c 100%)}
-.hero--web::after{background:none}
-.dv{position:absolute;box-shadow:0 26px 70px rgba(0,0,0,.6);background:#000}
-.dv img{display:block;width:100%;height:auto}
-.dv--pc{border:1px solid rgba(243,240,234,.28);border-radius:3px;overflow:hidden}
-.dv--sp{border:5px solid #050505;outline:1px solid rgba(243,240,234,.34);border-radius:4px;overflow:hidden}
-/* 画面写真は、縦書きの左側の真ん中に置く。--w パソコンの幅・--p スマホの幅・--f 縦書きの字 */
-.hero--web{--w:min(61vw,calc(72svh*1.6));--p:min(16.6vw,28svh);--f:min(5.9svh,4.4vw);--l:max(24px,calc((91.6vw - var(--f)*3.24 - var(--w) - var(--p)*.18)/2));--mid:calc((100svh + var(--hd))/2)}
-.hero--web .dv--pc{left:var(--l);top:calc(var(--mid) - var(--w)*.3125 - 2.6svh);width:var(--w)}
-.hero--web .dv--a{left:calc(var(--l) + var(--w) - var(--p)*.82);top:calc(var(--mid) - var(--p)*1.082 + 5svh);width:var(--p)}
+/* 最初の画面：同じiPhoneを横に並べて、見本11サイトをその中で動かす。--h iPhoneの高さ・--w 幅・--g 間・--p 1台ぶん・--t 上の位置・--f 縦書きの字・--r 縦書きのために空ける右の幅 */
+.hero--web{--H:max(100svh,640px);--f:min(5.9svh,4.4vw);--h:calc(var(--H)*.69);--w:calc(var(--h)*440/904);--g:calc(var(--w)*.115);--p:calc(var(--w) + var(--g));--t:calc((var(--H) + var(--hd) - var(--h))/2);--r:calc(8.4vw + var(--f)*3.7);--T:121s;background:radial-gradient(90% 80% at 30% 30%,#2b241e 0,#14110f 60%,#0e0d0c 100%)}
+.hero--web::after{pointer-events:none;background:linear-gradient(270deg,#0e0d0c var(--r),rgba(14,13,12,.7) calc(var(--r) + 2.6vw),rgba(14,13,12,.24) calc(var(--r) + 5.6vw),rgba(14,13,12,0) calc(var(--r) + 9vw))}
+.hero--web h1{pointer-events:none}
+.ips{position:absolute;left:0;top:0;bottom:0;width:min(100%,calc(var(--p)*10));overflow:hidden}
+.ip{position:absolute;left:0;top:var(--t);width:var(--w);height:var(--h);transform:translate3d(calc(var(--g) + var(--p)*var(--i)),0,0);animation:ip var(--T) linear calc(var(--T)/11*(var(--i) - 10)) infinite;will-change:transform}
+@keyframes ip{from{transform:translate3d(calc(var(--g) + var(--p)*10),0,0)}to{transform:translate3d(calc(var(--g) - var(--p)),0,0)}}
+.ip>span{position:absolute;left:4.318%;top:1.659%;width:91.364%;height:96.681%;border-radius:12.4%/5.7%;overflow:hidden;background:#0b0a09;isolation:isolate}
+.ip img{position:absolute;left:0;top:0;width:100%;max-width:none;height:auto}.ip .i1{z-index:2}.ip .i2{top:7.094%}.ip .i3{z-index:1}.ip.far .i2,.ip.far .i3{display:none}
+.ip::after{content:"";position:absolute;inset:0;background:url(images/web/ph/iphone.svg?v=1) 0 0/100% 100% no-repeat}
+.ips.off .ip{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ip{animation:none}}
 /* 並べる項目 */
 .pts6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--sen);border-bottom:1px solid var(--sen)}
 .pts6--8{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -424,9 +425,8 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   .cards--2{grid-template-columns:1fr;gap:54px}.cards--arw li+li::before{left:50%;top:-38px;margin-left:-7px;transform:rotate(135deg)}
   .cards--f li{grid-template-columns:42% minmax(0,1fr);gap:16px}.cards--f p{font-size:14px;line-height:1.7}.sub-h--l{margin-top:64px}
   .duo--vs{grid-template-columns:1fr;gap:34px}
-  .hero--web .dv--pc{display:none}
-  .hero--web .dv--a{left:20px;top:84px;width:min(50vw,25.5svh)}
-  .hero--web::after{background:linear-gradient(0deg,rgba(14,13,12,.98) 0,rgba(14,13,12,.94) 27%,rgba(14,13,12,0) 42%)}
+  .hero--web{--w:min(50vw,25.5svh);--h:calc(var(--w)*904/440);--g:20px;--t:84px;--f:min(4.9svh,41px);--r:calc(16px + var(--f)*3.24)}
+  .hero--web::after{background:linear-gradient(0deg,rgba(14,13,12,.98) 0,rgba(14,13,12,.94) 27%,rgba(14,13,12,0) 42%),linear-gradient(270deg,rgba(14,13,12,.93) 0,rgba(14,13,12,.9) var(--r),rgba(14,13,12,.4) calc(var(--r) + 14px),rgba(14,13,12,0) calc(var(--r) + 30px))}
   .hero--3::after{background:linear-gradient(0deg,rgba(14,13,12,.96) 0,rgba(14,13,12,.78) 27%,rgba(14,13,12,0) 48%),linear-gradient(270deg,rgba(14,13,12,.84) 0,rgba(14,13,12,.66) 44%,rgba(14,13,12,0) 82%),linear-gradient(180deg,rgba(14,13,12,.7) 0,rgba(14,13,12,0) 20%)}
   .hero--3 h1{font-size:min(5.4svh,43px)}.hero--3 h1 span+span{margin-top:1.5em}.hero--3 h1 span+span+span{margin-top:3em}
   .hero-ft .yen{font-family:inherit;font-size:14px;margin-top:0}.hero-ft .yen b{font-size:28px;line-height:1.3;margin:0 .12em}.hero-ft .fl--s{font-family:inherit;font-size:inherit}
@@ -450,7 +450,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   .last{padding:80px 0}.last .btn{width:100%}
   .footer-ln{justify-self:start;flex-direction:column}
 }
-@media(max-width:359px){.hero--web .dv--a{width:44vw}.vs-row{font-size:13px}.vs-row>span:last-child{font-size:15px}.plan-price b{font-size:48px}.pb-p b{font-size:58px}}
+@media(max-width:359px){.vs-row{font-size:13px}.vs-row>span:last-child{font-size:15px}.plan-price b{font-size:48px}.pb-p b{font-size:58px}}
 
 /* 縦書きの長さに合わせた、最初の画面の文字 */
 @media(min-width:760px){.hero--3::after{background:linear-gradient(270deg,rgba(14,13,12,.9) 0,rgba(14,13,12,.72) 32%,rgba(14,13,12,0) 60%),linear-gradient(0deg,rgba(14,13,12,1) 0,rgba(14,13,12,.55) 9%,rgba(14,13,12,0) 24%),linear-gradient(180deg,rgba(14,13,12,.66) 0,rgba(14,13,12,0) 20%)}}
@@ -464,7 +464,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .ev--p summary,.vs .c,.ref td{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
 .ph-jp.c,.ev--p summary.ph-jp,.ref td.ph-jp{word-break:keep-all}
 /* 背の低いスマホ：ボタンを1つにして、文字どうしが重ならないようにする */
-@media(max-width:759px) and (max-height:700px){.top--sub .hero-ft .btn--line{display:none}.hero--web .dv--a{width:min(42vw,20svh)}.hero--web h1{font-size:4.4svh}}
+@media(max-width:759px) and (max-height:700px){.top--sub .hero-ft .btn--line{display:none}.hero--web{--w:min(45vw,23svh);--f:4.4svh}.hero--web h1{font-size:4.4svh}}
 /* ---------- 動く実演の欄（ホームページ制作のページだけ） ---------- */
 .sc{padding:clamp(72px,8.4vw,124px) 0;overflow:hidden}
 .sc--k{background:var(--kami);color:var(--kuro)}.sc--k .sc-t p{color:#4b443d}.sc--k .q{color:var(--shu)!important}
@@ -600,8 +600,6 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 .js .cards--f.sq li{opacity:.24;transition:opacity .6s calc(var(--i)*.42s)}.js .cards--f.sq.in li{opacity:1}
 .fl-l{height:2px;background:var(--sen);margin-top:56px;position:relative}.fl-l::before{content:"";position:absolute;inset:0;background:var(--shu);transform-origin:left;transition:transform 2.3s linear}.js .fl-l:not(.in)::before{transform:scaleX(0)}.fl-l+.cards{margin-top:28px}
 .js .vs .vs-row>span:last-child{transition:clip-path .7s cubic-bezier(.22,.8,.26,1);transition-delay:calc(var(--i,0)*.14s + .2s)}.js .vs:not(.in) .vs-row>span:last-child{clip-path:inset(0 100% 0 0)}
-/* 最初の画面：作ったサイトがゆっくり動く */
-.hero--web .dv{overflow:hidden}.hero--web .dv .lg{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .8s}.hero--web .dv .lg.on{opacity:1}
 @media(max-width:999px){.sc-in,.sc--r .sc-in{grid-template-columns:1fr;gap:34px}.sc--r .sc-t{order:0}.stw{width:min(100%,680px);margin-inline:auto}.wv{grid-template-columns:1fr}.wv-l ul{grid-template-columns:repeat(4,minmax(0,1fr))}.fl-l{display:none}}
 @media(max-width:759px){.sc{padding:64px 0}.sc-h{padding:84px 0 0}.sc-t p{font-size:16px;margin-top:12px}.sc-t .q{font-size:15px;margin-bottom:10px}.tick{margin-top:72px;padding:18px 0}
 .zero .wrap{grid-template-columns:1fr;gap:6px;padding:26px 0 40px}.zero-n b{font-size:52vw}.zero-n{font-size:22px}
@@ -641,8 +639,19 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 <main id="top">
 <div class="top top--sub">
   <section class="hero hero--web hero--tate">
-    <div class="dv dv--pc" data-lg="images/web/m/hero-long.webp" data-ms="30000"><img src="images/top/web-marushin-pc.webp" alt="制作した丸新ラーメンのホームページ（パソコンの画面）" width="1600" height="1000" fetchpriority="high"></div>
-    <div class="dv dv--sp dv--a" data-lg="images/web/m/burger-sp-long.webp" data-ms="24000"><img src="images/top/web-burger-sp.webp" alt="制作したBURGER HOUSE Uのホームページ（スマホの画面）" width="560" height="1212"></div>
+    <div class="ips">
+      <a class="ip" style="--i:0" href="samples/bakery/" target="_blank" rel="noopener" tabindex="-1" data-p="bakery" data-h="4519.8" data-y="1010,1760,2735,3708"><span><img src="images/web/ph/bakery-1.webp?v=1" alt="パン屋のホームページの見本" width="600" height="1304" fetchpriority="high"></span></a>
+      <a class="ip" style="--i:1" href="samples/ramen/" target="_blank" rel="noopener" tabindex="-1" data-p="ramen" data-h="5561.7" data-y="1145,2510,3360,4750"><span><img src="images/web/ph/ramen-1.webp?v=1" alt="ラーメン屋のホームページの見本" width="600" height="1304" fetchpriority="high"></span></a>
+      <a class="ip" style="--i:2" href="samples/hoikuen/" target="_blank" rel="noopener" tabindex="-1" data-p="hoikuen" data-h="4714.1" data-y="770,1640,2840,3902"><span><img src="images/web/ph/hoikuen-1.webp?v=1" alt="保育園のホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:3" href="samples/kaigo/" target="_blank" rel="noopener" tabindex="-1" data-p="kaigo" data-h="5022.3" data-y="845,1768,2982,4210"><span><img src="images/web/ph/kaigo-1.webp?v=1" alt="介護施設の採用のホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:4" href="samples/taiko/" target="_blank" rel="noopener" tabindex="-1" data-p="taiko" data-h="4348.3" data-y="840,1560,2620,3536"><span><img src="images/web/ph/taiko-1.webp?v=1" alt="習い事のホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:5" href="samples/cafe/" target="_blank" rel="noopener" tabindex="-1" data-p="cafe" data-h="5087.3" data-y="945,1690,3185,4275"><span><img src="images/web/ph/cafe-1.webp?v=1" alt="カフェのホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:6" href="samples/izakaya/" target="_blank" rel="noopener" tabindex="-1" data-p="izakaya" data-h="4223.7" data-y="1070,1962,2745,3412"><span><img src="images/web/ph/izakaya-1.webp?v=1" alt="居酒屋のホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:7" href="samples/biyou/" target="_blank" rel="noopener" tabindex="-1" data-p="biyou" data-h="5451.8" data-y="952,2083,2928,4640"><span><img src="images/web/ph/biyou-1.webp?v=1" alt="美容室のホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:8" href="samples/kenchiku/" target="_blank" rel="noopener" tabindex="-1" data-p="kenchiku" data-h="4574.1" data-y="920,1470,3182,3762"><span><img src="images/web/ph/kenchiku-1.webp?v=1" alt="建築・リフォームのホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:9" href="samples/yakyu/" target="_blank" rel="noopener" tabindex="-1" data-p="yakyu" data-h="5047.8" data-y="900,2087,3520,4236"><span><img src="images/web/ph/yakyu-1.webp?v=1" alt="少年野球チームのホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+      <a class="ip" style="--i:10" href="samples/yane/" target="_blank" rel="noopener" tabindex="-1" data-p="yane" data-h="4696.7" data-y="830,2220,3165,3885"><span><img src="images/web/ph/yane-1.webp?v=1" alt="屋根・板金のホームページの見本" width="600" height="1304" loading="lazy"></span></a>
+    </div>
     <h1 class="m tate"><span>写真撮影から、</span><span>ホームページ制作まで。</span></h1>
   </section>
   <nav class="crumb wrap" aria-label="パンくずリスト"><ol><li><a href="index.html">ホーム</a></li><li>ホームページ制作</li></ol></nav>
@@ -859,8 +868,20 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
         if(e.intersectionRatio>=th-.01&&!go){go=true;run()}else if(once&&go){if(v)e.isIntersecting?v.play().catch(function(){}):v.pause()}else if(!e.isIntersecting&&go){go=false;rst();if(v)v.pause()}})},{threshold:[0,th]}).observe(s);
       new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();[].forEach.call(s.querySelectorAll('img'),function(i){i.loading='eager'});if(v){if(!v.src)v.src=v.dataset.src;v.preload='auto'}}},{rootMargin:'600px'}).observe(s);
     });
-    /* 最初の画面：軽い絵を先に出し、読み終わってから長い画面に替えて動かす */
-    addEventListener('load',function(){all('.hero--web .dv').forEach(function(d){if(!d.offsetWidth)return;var i=new Image();i.className='lg';i.alt='';i.dataset.roll=d.dataset.ms;i.onload=function(){d.appendChild(i);requestAnimationFrame(function(){i.classList.add('on');ro.observe(i)})};i.src=d.dataset.lg})});
+    /* 最初の画面：iPhoneの中のページを、指で送るように動かす。近くに来た台だけ、長い画面を読む */
+    (function(){var box=document.querySelector('.ips');if(!box||(navigator.connection&&navigator.connection.saveData))return;var ps=all('.ip'),on=false,run=0,seq=Promise.resolve();
+      function pic(c,u,s){var i=new Image();i.className=c;i.alt='';i.width=600;i.decoding='async';i.src='images/web/ph/'+u+'.webp?v=1';s.appendChild(i);return i.decode?i.decode():new Promise(function(o){i.onload=o})}
+      /* 左の台から順に、1台ずつ読む（いちばん左が、早く動き出すように） */
+      function load(a){if(a._l)return;a._l=1;var s=a.firstElementChild,f=s.firstElementChild;f.loading='eager';
+        seq=seq.then(function(){return f.complete?0:new Promise(function(o){f.onload=f.onerror=o})}).then(function(){f.className='i1';return Promise.all([pic('i2',a.dataset.p+'-2',s),pic('i3',a.dataset.p+'-3',s)])}).then(function(){start(a)}).catch(function(){[].forEach.call(s.querySelectorAll('.i2,.i3'),function(i){i.remove()})})}
+      function start(a){var H=+a.dataset.h,Y=[0].concat(a.dataset.y.split(',').map(Number)),E='cubic-bezier(.45,0,.15,1)',G=1500,R=1500,t=700,k=[{t:0,y:0}],n=run++;
+        Y.forEach(function(y,i){if(!i){k.push({t:t,y:0,e:E});return}t+=G;k.push({t:t,y:y});t+=R;k.push({t:t,y:y,e:E})});t+=1500;k.push({t:t,y:0});t+=260;k.push({t:t,y:0});
+        var o={duration:t,iterations:Infinity,delay:Math.min(n,4)*620},s=a.firstElementChild;
+        a._a=[s.querySelector('.i2').animate(k.map(function(q){return{transform:'translate3d(0,'+(-q.y/H*100)+'%,0)',offset:q.t/t,easing:q.e||'linear'}}),o),
+          s.querySelector('.i1').animate([{opacity:1,offset:0},{opacity:1,offset:480/t},{opacity:0,offset:690/t},{opacity:0,offset:(t-250)/t},{opacity:1,offset:1}],o)];if(!on||a._f)a._a.forEach(function(x){x.pause()})}
+      function look(){var w=box.clientWidth,r0=ps[0].offsetWidth*1.3;ps.forEach(function(a){var r=a.getBoundingClientRect(),f=r.right<-4||r.left>w+r0;if(f!==a._f){a._f=f;a.classList.toggle('far',f);if(a._a)a._a.forEach(function(x){f||!on?x.pause():x.play()})}if(!f&&on)load(a)})}
+      new IntersectionObserver(function(es){on=es[0].isIntersecting;box.classList.toggle('off',!on);if(on)look();ps.forEach(function(a){if(a._a)a._a.forEach(function(x){on&&!a._f?x.play():x.pause()})})}).observe(box);setInterval(function(){if(on&&!document.hidden)look()},1000);
+    })();
   }
   /* 制作事例：小さい絵を押すと、大きい画面が入れ替わる */
   var box=document.querySelector('.wv'),ls=all('#works .wv-l a'),pc=document.getElementById('wv-pc'),sp=document.getElementById('wv-sp'),phone=sp.parentElement,n=0,auto=!calm,tm,seen=false,big=box.querySelector('.wv-v');

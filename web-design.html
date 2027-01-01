@@ -882,7 +882,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
         var o={duration:t,iterations:Infinity,delay:Math.min(n,4)*620},s=a.firstElementChild;
         a._a=[s.querySelector('.i2').animate(k.map(function(q){return{transform:'translate3d(0,'+(-q.y/H*100)+'%,0)',offset:q.t/t,easing:q.e||'linear'}}),o),
           s.querySelector('.i1').animate([{opacity:1,offset:0},{opacity:1,offset:480/t},{opacity:0,offset:690/t},{opacity:0,offset:(t-250)/t},{opacity:1,offset:1}],o)];if(!on||a._f)a._a.forEach(function(x){x.pause()})}
-      function look(){var w=box.clientWidth,r0=ps[0].offsetWidth*1.3;ps.forEach(function(a){var r=a.getBoundingClientRect(),f=r.right<-4||r.left>w+r0;if(f!==a._f){a._f=f;a.classList.toggle('far',f);if(a._a)a._a.forEach(function(x){f||!on?x.pause():x.play()})}if(!f&&on)load(a)})}
+      function look(){var b=box.getBoundingClientRect(),r0=ps[0].offsetWidth*1.3;ps.forEach(function(a){var r=a.getBoundingClientRect(),f=r.right<b.left-4||r.left>b.right+r0;if(f!==a._f){a._f=f;a.classList.toggle('far',f);if(a._a)a._a.forEach(function(x){f||!on?x.pause():x.play()})}if(!f&&on)load(a)})}
       new IntersectionObserver(function(es){on=es[0].isIntersecting;box.classList.toggle('off',!on);if(on)look();ps.forEach(function(a){if(a._a)a._a.forEach(function(x){on&&!a._f?x.play():x.pause()})})}).observe(box);setInterval(function(){if(on&&!document.hidden)look()},1000);
     })();
   }

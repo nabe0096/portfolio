@@ -79,18 +79,21 @@ p,li{text-wrap:pretty;line-break:strict;word-break:auto-phrase}
 .header{position:fixed;z-index:50;inset:0 0 auto;transition:background .3s}
 .header.on,.header.open{background:rgba(14,13,12,.95)}
 .header-in{display:flex;align-items:center;gap:30px;height:var(--hd);padding:0 40px}
-.logo{display:flex;align-items:center;gap:12px;font-size:19px;margin-right:auto;text-decoration:none;white-space:nowrap}
+/* 左上のロゴは絵1枚（2027-01-01 社長が277番「のぞくなべくん」を選んだ）。元と作り直し方は CLAUDE.md の「左上のロゴ」 */
+.logo{flex:none;margin-right:auto;text-decoration:none}
+.logo img{width:auto;height:54px;max-width:none}
 /* 店名の文字は太いゴシック（2026-12-23 社長「このフォントがまじきらい」＝明朝をやめた） */
-.logo,.footer-brand{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;letter-spacing:.02em}
-.logo img{width:46px;height:46px}
+.footer-brand{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;letter-spacing:.02em}
 .nav{display:flex;gap:28px;font-size:14px;font-weight:700}
 .nav a{text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:1px solid transparent}
 @media(hover:hover){.nav a:hover{border-color:currentColor}}
-.header .btn{min-height:42px;padding:4px 22px;font-size:14px}
+.header .btn{flex:none;white-space:nowrap;min-height:42px;padding:4px 22px;font-size:14px}
 .menu-btn{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;position:relative}
 .menu-btn::before,.menu-btn::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--shiro);transition:transform .25s,top .25s}
 .menu-btn::before{top:19px}.menu-btn::after{top:27px}
 .header.open .menu-btn::before{top:23px;transform:rotate(45deg)}.header.open .menu-btn::after{top:23px;transform:rotate(-45deg)}
+/* せまいパソコンの幅。メニューの間をつめて、「相談する」が2行に折れないようにする */
+@media(min-width:1180px) and (max-width:1279px){.header-in{gap:24px}.nav{gap:20px}}
 @media(max-width:1179px){
   .menu-btn{display:block;margin-right:-10px}
   .header-in{gap:14px}
@@ -245,7 +248,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 }
 @media(max-width:759px){
   :root{--hd:64px}
-  .header-in{padding:0 20px}.header .btn{display:none}.logo{font-size:16px;gap:10px}.logo img{width:38px;height:38px}
+  .header-in{padding:0 20px}.header .btn{display:none}.logo img{height:46px}
   .nav{padding:4px 20px 24px}
   .hero{min-height:600px}
   .hero::after{background:linear-gradient(0deg,rgba(14,13,12,.96) 0,rgba(14,13,12,.74) 25%,rgba(14,13,12,0) 50%),linear-gradient(270deg,rgba(14,13,12,.86) 0,rgba(14,13,12,.6) 30%,rgba(14,13,12,0) 62%),linear-gradient(180deg,rgba(14,13,12,.7) 0,rgba(14,13,12,0) 20%)}
@@ -289,7 +292,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
   .dlg-body{padding:32px 22px 26px}
   .footer{padding-top:56px}.footer-in{grid-template-columns:1fr}.footer-nl{justify-self:start}.footer-nl li{padding:4px 0}
 }
-@media(max-width:359px){.logo{font-size:15px}#dlg h3{font-size:18px;padding-right:28px}.h2{font-size:27px}.pkg-t{font-size:23px}.about-l h3{font-size:17px}.about-l{grid-template-columns:84px 1fr;gap:4px 14px}.about-l .icon{width:84px}.cf-chips span{font-size:13px;padding:6px 10px}.facts b{font-size:24px}.facts li{font-size:12px}}
+@media(max-width:359px){#dlg h3{font-size:18px;padding-right:28px}.h2{font-size:27px}.pkg-t{font-size:23px}.about-l h3{font-size:17px}.about-l{grid-template-columns:84px 1fr;gap:4px 14px}.about-l .icon{width:84px}.cf-chips span{font-size:13px;padding:6px 10px}.facts b{font-size:24px}.facts li{font-size:12px}}
 /* 横向きのスマホ */
 @media(min-width:760px) and (max-height:520px){.hero{min-height:360px}.hero h1{top:66px;font-size:min(7.6svh,34px);line-height:1.5}}
 /* ---------- ホームページ制作・企業向けパッケージのページだけの部品 ---------- */
@@ -621,7 +624,7 @@ textarea.cf-in{resize:vertical;min-height:150px;line-height:1.7}
 
 <header class="header" id="header">
   <div class="header-in">
-    <a class="logo" href="index.html"><img src="images/nabes-kitchen-kasure-icon.webp" alt="" width="46" height="46">なべのだいどころ。</a>
+    <a class="logo" href="index.html"><img src="images/logo-277.webp" alt="なべのだいどころ。" width="254" height="54"></a>
     <nav class="nav" id="nav" aria-label="メニュー">
       <a href="#price">料金</a>
       <a href="#works">制作事例</a>
